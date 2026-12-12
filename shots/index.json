@@ -1,0 +1,110 @@
+[
+ {
+  "clip": "c01_hero-entrance",
+  "mobile_bytes": 1828418,
+  "desktop_bytes": 6608464,
+  "portrait_bytes": 1609288,
+  "mobile_q": 70,
+  "desktop_q": 65,
+  "portrait_q": 70
+ },
+ {
+  "clip": "c02_entrance-floor",
+  "mobile_bytes": 1618086,
+  "desktop_bytes": 5870068,
+  "portrait_bytes": 1293604,
+  "mobile_q": 70,
+  "desktop_q": 70,
+  "portrait_q": 70
+ },
+ {
+  "clip": "c03_floor-production",
+  "mobile_bytes": 2354188,
+  "desktop_bytes": 8992202,
+  "portrait_bytes": 2272478,
+  "mobile_q": 50,
+  "desktop_q": 50,
+  "portrait_q": 50
+ },
+ {
+  "clip": "c04_production-quality",
+  "mobile_bytes": 1754928,
+  "desktop_bytes": 5856452,
+  "portrait_bytes": 1215276,
+  "mobile_q": 70,
+  "desktop_q": 70,
+  "portrait_q": 70
+ },
+ {
+  "clip": "c05_quality-facility",
+  "mobile_bytes": 1785500,
+  "desktop_bytes": 6161250,
+  "portrait_bytes": 1323832,
+  "mobile_q": 70,
+  "desktop_q": 70,
+  "portrait_q": 70
+ },
+ {
+  "clip": "c06_facility-control",
+  "mobile_bytes": 1726010,
+  "desktop_bytes": 6097328,
+  "portrait_bytes": 964420,
+  "mobile_q": 70,
+  "desktop_q": 70,
+  "portrait_q": 70
+ },
+ {
+  "clip": "c07_control-plc",
+  "mobile_bytes": 1222204,
+  "desktop_bytes": 4205326,
+  "portrait_bytes": 1241122,
+  "mobile_q": 70,
+  "desktop_q": 70,
+  "portrait_q": 70
+ },
+ {
+  "clip": "c08_plc-industries",
+  "mobile_bytes": 2141908,
+  "desktop_bytes": 7993440,
+  "portrait_bytes": 1950024,
+  "mobile_q": 50,
+  "desktop_q": 50,
+  "portrait_q": 55
+ },
+ {
+  "clip": "c09_industries-assessment",
+  "mobile_bytes": 1966974,
+  "desktop_bytes": 7210614,
+  "portrait_bytes": 1994054,
+  "mobile_q": 50,
+  "desktop_q": 50,
+  "portrait_q": 65
+ },
+ {
+  "clip": "c10_assessment-consultation",
+  "mobile_bytes": 1528060,
+  "desktop_bytes": 5105556,
+  "portrait_bytes": 1268662,
+  "mobile_q": 70,
+  "desktop_q": 70,
+  "portrait_q": 70
+ },
+ {
+  "clip": "c11_consultation-solar",
+  "mobile_bytes": 1764964,
+  "desktop_bytes": 6226038,
+  "portrait_bytes": 1679852,
+  "mobile_q": 70,
+  "desktop_q": 70,
+  "portrait_q": 70
+ },
+ {
+  "clip": "c12_solar-closing",
+  "mobile_bytes": 1945596,
+  "desktop_bytes": 7328566,
+  "portrait_bytes": 2176672,
+  "mobile_q": 55,
+  "desktop_q": 50,
+  "portrait_q": 50
+ }
+]
