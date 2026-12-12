@@ -1,0 +1,711 @@
+{
+ "clip": "c12_solar-closing",
+ "fps": 24,
+ "poster": "poster.webp",
+ "tiers": {
+  "mobile": {
+   "w": 640,
+   "h": 360,
+   "frames": 93,
+   "cols": 4,
+   "rows": 2,
+   "q": 55,
+   "bytes": 1945596,
+   "sheets": [
+    {
+     "file": "mobile/s00.webp",
+     "layer": 1,
+     "frames": [
+      0,
+      8,
+      16,
+      24,
+      32,
+      40,
+      48,
+      56
+     ]
+    },
+    {
+     "file": "mobile/s01.webp",
+     "layer": 1,
+     "frames": [
+      64,
+      72,
+      80,
+      88
+     ]
+    },
+    {
+     "file": "mobile/s02.webp",
+     "layer": 2,
+     "frames": [
+      4,
+      12,
+      20,
+      28,
+      36,
+      44,
+      52,
+      60
+     ]
+    },
+    {
+     "file": "mobile/s03.webp",
+     "layer": 2,
+     "frames": [
+      68,
+      76,
+      84,
+      92
+     ]
+    },
+    {
+     "file": "mobile/s04.webp",
+     "layer": 3,
+     "frames": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      9,
+      10
+     ]
+    },
+    {
+     "file": "mobile/s05.webp",
+     "layer": 3,
+     "frames": [
+      11,
+      13,
+      14,
+      15,
+      17,
+      18,
+      19,
+      21
+     ]
+    },
+    {
+     "file": "mobile/s06.webp",
+     "layer": 3,
+     "frames": [
+      22,
+      23,
+      25,
+      26,
+      27,
+      29,
+      30,
+      31
+     ]
+    },
+    {
+     "file": "mobile/s07.webp",
+     "layer": 3,
+     "frames": [
+      33,
+      34,
+      35,
+      37,
+      38,
+      39,
+      41,
+      42
+     ]
+    },
+    {
+     "file": "mobile/s08.webp",
+     "layer": 3,
+     "frames": [
+      43,
+      45,
+      46,
+      47,
+      49,
+      50,
+      51,
+      53
+     ]
+    },
+    {
+     "file": "mobile/s09.webp",
+     "layer": 3,
+     "frames": [
+      54,
+      55,
+      57,
+      58,
+      59,
+      61,
+      62,
+      63
+     ]
+    },
+    {
+     "file": "mobile/s10.webp",
+     "layer": 3,
+     "frames": [
+      65,
+      66,
+      67,
+      69,
+      70,
+      71,
+      73,
+      74
+     ]
+    },
+    {
+     "file": "mobile/s11.webp",
+     "layer": 3,
+     "frames": [
+      75,
+      77,
+      78,
+      79,
+      81,
+      82,
+      83,
+      85
+     ]
+    },
+    {
+     "file": "mobile/s12.webp",
+     "layer": 3,
+     "frames": [
+      86,
+      87,
+      89,
+      90,
+      91
+     ]
+    }
+   ]
+  },
+  "desktop": {
+   "w": 960,
+   "h": 540,
+   "frames": 185,
+   "cols": 4,
+   "rows": 2,
+   "q": 50,
+   "bytes": 7328566,
+   "sheets": [
+    {
+     "file": "desktop/s00.webp",
+     "layer": 1,
+     "frames": [
+      0,
+      8,
+      16,
+      24,
+      32,
+      40,
+      48,
+      56
+     ]
+    },
+    {
+     "file": "desktop/s01.webp",
+     "layer": 1,
+     "frames": [
+      64,
+      72,
+      80,
+      88,
+      96,
+      104,
+      112,
+      120
+     ]
+    },
+    {
+     "file": "desktop/s02.webp",
+     "layer": 1,
+     "frames": [
+      128,
+      136,
+      144,
+      152,
+      160,
+      168,
+      176,
+      184
+     ]
+    },
+    {
+     "file": "desktop/s03.webp",
+     "layer": 2,
+     "frames": [
+      4,
+      12,
+      20,
+      28,
+      36,
+      44,
+      52,
+      60
+     ]
+    },
+    {
+     "file": "desktop/s04.webp",
+     "layer": 2,
+     "frames": [
+      68,
+      76,
+      84,
+      92,
+      100,
+      108,
+      116,
+      124
+     ]
+    },
+    {
+     "file": "desktop/s05.webp",
+     "layer": 2,
+     "frames": [
+      132,
+      140,
+      148,
+      156,
+      164,
+      172,
+      180
+     ]
+    },
+    {
+     "file": "desktop/s06.webp",
+     "layer": 3,
+     "frames": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      9,
+      10
+     ]
+    },
+    {
+     "file": "desktop/s07.webp",
+     "layer": 3,
+     "frames": [
+      11,
+      13,
+      14,
+      15,
+      17,
+      18,
+      19,
+      21
+     ]
+    },
+    {
+     "file": "desktop/s08.webp",
+     "layer": 3,
+     "frames": [
+      22,
+      23,
+      25,
+      26,
+      27,
+      29,
+      30,
+      31
+     ]
+    },
+    {
+     "file": "desktop/s09.webp",
+     "layer": 3,
+     "frames": [
+      33,
+      34,
+      35,
+      37,
+      38,
+      39,
+      41,
+      42
+     ]
+    },
+    {
+     "file": "desktop/s10.webp",
+     "layer": 3,
+     "frames": [
+      43,
+      45,
+      46,
+      47,
+      49,
+      50,
+      51,
+      53
+     ]
+    },
+    {
+     "file": "desktop/s11.webp",
+     "layer": 3,
+     "frames": [
+      54,
+      55,
+      57,
+      58,
+      59,
+      61,
+      62,
+      63
+     ]
+    },
+    {
+     "file": "desktop/s12.webp",
+     "layer": 3,
+     "frames": [
+      65,
+      66,
+      67,
+      69,
+      70,
+      71,
+      73,
+      74
+     ]
+    },
+    {
+     "file": "desktop/s13.webp",
+     "layer": 3,
+     "frames": [
+      75,
+      77,
+      78,
+      79,
+      81,
+      82,
+      83,
+      85
+     ]
+    },
+    {
+     "file": "desktop/s14.webp",
+     "layer": 3,
+     "frames": [
+      86,
+      87,
+      89,
+      90,
+      91,
+      93,
+      94,
+      95
+     ]
+    },
+    {
+     "file": "desktop/s15.webp",
+     "layer": 3,
+     "frames": [
+      97,
+      98,
+      99,
+      101,
+      102,
+      103,
+      105,
+      106
+     ]
+    },
+    {
+     "file": "desktop/s16.webp",
+     "layer": 3,
+     "frames": [
+      107,
+      109,
+      110,
+      111,
+      113,
+      114,
+      115,
+      117
+     ]
+    },
+    {
+     "file": "desktop/s17.webp",
+     "layer": 3,
+     "frames": [
+      118,
+      119,
+      121,
+      122,
+      123,
+      125,
+      126,
+      127
+     ]
+    },
+    {
+     "file": "desktop/s18.webp",
+     "layer": 3,
+     "frames": [
+      129,
+      130,
+      131,
+      133,
+      134,
+      135,
+      137,
+      138
+     ]
+    },
+    {
+     "file": "desktop/s19.webp",
+     "layer": 3,
+     "frames": [
+      139,
+      141,
+      142,
+      143,
+      145,
+      146,
+      147,
+      149
+     ]
+    },
+    {
+     "file": "desktop/s20.webp",
+     "layer": 3,
+     "frames": [
+      150,
+      151,
+      153,
+      154,
+      155,
+      157,
+      158,
+      159
+     ]
+    },
+    {
+     "file": "desktop/s21.webp",
+     "layer": 3,
+     "frames": [
+      161,
+      162,
+      163,
+      165,
+      166,
+      167,
+      169,
+      170
+     ]
+    },
+    {
+     "file": "desktop/s22.webp",
+     "layer": 3,
+     "frames": [
+      171,
+      173,
+      174,
+      175,
+      177,
+      178,
+      179,
+      181
+     ]
+    },
+    {
+     "file": "desktop/s23.webp",
+     "layer": 3,
+     "frames": [
+      182,
+      183
+     ]
+    }
+   ]
+  },
+  "portrait": {
+   "w": 405,
+   "h": 720,
+   "frames": 93,
+   "cols": 4,
+   "rows": 2,
+   "q": 50,
+   "bytes": 2176672,
+   "sheets": [
+    {
+     "file": "portrait/s00.webp",
+     "layer": 1,
+     "frames": [
+      0,
+      8,
+      16,
+      24,
+      32,
+      40,
+      48,
+      56
+     ]
+    },
+    {
+     "file": "portrait/s01.webp",
+     "layer": 1,
+     "frames": [
+      64,
+      72,
+      80,
+      88
+     ]
+    },
+    {
+     "file": "portrait/s02.webp",
+     "layer": 2,
+     "frames": [
+      4,
+      12,
+      20,
+      28,
+      36,
+      44,
+      52,
+      60
+     ]
+    },
+    {
+     "file": "portrait/s03.webp",
+     "layer": 2,
+     "frames": [
+      68,
+      76,
+      84,
+      92
+     ]
+    },
+    {
+     "file": "portrait/s04.webp",
+     "layer": 3,
+     "frames": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      9,
+      10
+     ]
+    },
+    {
+     "file": "portrait/s05.webp",
+     "layer": 3,
+     "frames": [
+      11,
+      13,
+      14,
+      15,
+      17,
+      18,
+      19,
+      21
+     ]
+    },
+    {
+     "file": "portrait/s06.webp",
+     "layer": 3,
+     "frames": [
+      22,
+      23,
+      25,
+      26,
+      27,
+      29,
+      30,
+      31
+     ]
+    },
+    {
+     "file": "portrait/s07.webp",
+     "layer": 3,
+     "frames": [
+      33,
+      34,
+      35,
+      37,
+      38,
+      39,
+      41,
+      42
+     ]
+    },
+    {
+     "file": "portrait/s08.webp",
+     "layer": 3,
+     "frames": [
+      43,
+      45,
+      46,
+      47,
+      49,
+      50,
+      51,
+      53
+     ]
+    },
+    {
+     "file": "portrait/s09.webp",
+     "layer": 3,
+     "frames": [
+      54,
+      55,
+      57,
+      58,
+      59,
+      61,
+      62,
+      63
+     ]
+    },
+    {
+     "file": "portrait/s10.webp",
+     "layer": 3,
+     "frames": [
+      65,
+      66,
+      67,
+      69,
+      70,
+      71,
+      73,
+      74
+     ]
+    },
+    {
+     "file": "portrait/s11.webp",
+     "layer": 3,
+     "frames": [
+      75,
+      77,
+      78,
+      79,
+      81,
+      82,
+      83,
+      85
+     ]
+    },
+    {
+     "file": "portrait/s12.webp",
+     "layer": 3,
+     "frames": [
+      86,
+      87,
+      89,
+      90,
+      91
+     ]
+    }
+   ]
+  }
+ }
+}
