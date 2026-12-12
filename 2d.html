@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AAS Engineering — Factory Tour</title>
+<meta name="description" content="AAS Engineering, the machine and efficiency doctors in Penang. PLC repair, modification, programming and migration, machine retrofit, monitoring systems and energy savings for factories.">
+<link rel="stylesheet" href="src/tour.css">
+<style>
+  /* 2D page: phone-first, readable by search engines, same content as the 3D tour */
+  body{background:#fff;font-size:16px;line-height:1.55;overflow-x:clip}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 max(5vw,16px)}
+  header{position:sticky;top:0;z-index:20;background:rgba(15,23,32,.96);color:#fff}
+  header .wrap{display:flex;align-items:center;gap:14px;min-height:60px;flex-wrap:wrap}
+  .brand{font-weight:700;letter-spacing:.08em;font-size:14px;line-height:1.2}
+  .brand small{display:block;font-weight:500;letter-spacing:.02em;opacity:.8;font-size:11px}
+  header nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
+  header nav a{flex:none;color:#fff;text-decoration:none;font-size:14px;padding:8px 10px;border-radius:8px;white-space:nowrap}
+  html{scroll-padding-top:76px}
+  @media (max-width:600px){ header .wrap{gap:4px;padding-bottom:6px} header nav{width:100%;margin-left:0;scrollbar-width:none} html{scroll-padding-top:110px} }
+  header nav a:hover{background:rgba(255,255,255,.12)}
+  header nav a.calc-link{background:var(--accent);color:var(--accent-ink);font-weight:600}
+  section{padding:clamp(40px,6vw,80px) 0;border-bottom:1px solid var(--line)}
+  .eyebrow{font-size:13px;color:var(--ink2);margin:0 0 8px;font-weight:600}
+  h1{font-size:clamp(34px,6vw,56px);line-height:1.04;margin:0 0 14px;letter-spacing:-.02em;text-wrap:balance}
+  h2{font-size:clamp(26px,3.6vw,38px);line-height:1.08;margin:0 0 10px;letter-spacing:-.01em;text-wrap:balance}
+  .lead{font-size:18px;color:var(--ink2);max-width:62ch;margin:0}
+  .hero{background:linear-gradient(160deg,#0f1720 0%,#1d2b3a 70%,#2a3a4c 100%);color:#fff;border:0}
+  .hero .eyebrow,.hero .lead{color:#c9d3dd}
+  .stats{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 4px}
+  .stat{font-size:14px;font-weight:600;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:7px 13px}
+  .hero .btn.ghost{color:#fff;border-color:rgba(255,255,255,.6)}
+  .pain p{font-size:clamp(20px,2.6vw,26px);font-weight:700;margin:0 0 10px;max-width:40ch}
+  .pain .small{font-size:15px;font-weight:500;color:var(--ink2)}
+  .dept-head{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin-bottom:22px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px}
+  .mcard{border:1px solid var(--line);border-radius:14px;padding:20px;background:#fff}
+  .mcard .cta-row{margin-top:16px}
+  .pillars{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px;margin:0 0 22px}
+  .pillar{background:var(--soft);border-radius:12px;padding:16px}
+  .pillar b{display:block;font-size:17px;margin-bottom:4px}
+  .pillar span{font-size:14px;color:var(--ink2)}
+  .platforms{font-size:14px;color:var(--ink2);margin:0 0 22px}
+  .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px;align-items:start}
+  .calc{background:var(--soft);border-radius:14px;padding:20px}
+  .calc .out{background:#fff}
+  ol.steps{padding-left:22px;font-size:17px;margin:12px 0 0}
+  ol.steps li{margin:6px 0}
+  .closing{background:#0f1720;color:#fff;border:0}
+  .closing .lead{color:#c9d3dd}
+  .closing .btn.ghost{color:#fff;border-color:rgba(255,255,255,.6)}
+  footer{padding:24px 0;font-size:13px;color:var(--ink2)}
+  .flash{animation:flash 1.2s}
+  @keyframes flash{0%{box-shadow:0 0 0 0 rgba(242,165,22,.8)}100%{box-shadow:0 0 0 14px rgba(242,165,22,0)}}
+  #loading{padding:40px;text-align:center;color:var(--ink2)}
+  .live-row{margin:0 0 22px}
+  .why{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px;margin-top:20px}
+  .why div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}.why b{display:block;margin-bottom:4px}.why span{font-size:14px;color:var(--ink2)}
+  .pchips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}.pchips span{font-size:14px;font-weight:600;background:var(--soft);border-radius:999px;padding:6px 12px}
+  ul.deliv{columns:2 260px;padding-left:20px;margin:14px 0 0;line-height:1.7}
+  #services{background:var(--soft)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand">AAS ENGINEERING<small>The Machine &amp; Efficiency Doctors</small></div>
+  <nav aria-label="Sections" id="nav"></nav>
+</div></header>
+<main id="main"><p id="loading">Loading…</p></main>
+<footer><div class="wrap" id="foot"></div></footer>
+
+<script type="module">
+import { loadContent, esc, linkOf } from './src/content.js';
+import { cardHTML, renderIndustryFilter, bindCalculator } from './src/ui.js';
+import { createLiveView, servicesHTML, liveButtons } from './src/screens.js';
+{
+  const C = await loadContent();
+  const k = C.copy, L = key => esc(linkOf(C, key));
+  const deptSection = d => {
+    const live = `<div class="live-row">${liveButtons(d.id === 'control' ? [...d.live, ...k.plcLive.slice(1)] : d.live)}</div>`;
+    const extra = d.id === 'control'
+      ? `<div class="pillars">${k.control.pillars.map(p => `<div class="pillar"><b>${esc(p.title)}</b><span>${esc(p.text)}</span></div>`).join('')}</div>
+         <p class="platforms"><b>${k.control.platforms.length} PLC platforms:</b> ${k.control.platforms.map(esc).join(' · ')}</p>` : '';
+    const cards = C.cards.filter(c => c.dept === d.id).map(c => `<article class="mcard" id="card-${esc(c.id)}">${cardHTML(C, c)}</article>`).join('');
+    return `<section id="${esc(d.id)}"><div class="wrap"><div class="dept-head"><p class="eyebrow">${esc(d.name)}</p><h2>${esc(d.headline)}</h2><p class="lead">${esc(d.sub)}</p></div>${live}${extra}<div class="grid">${cards}</div></div></section>`;
+  };
+  document.getElementById('nav').innerHTML =
+    `<a href="#services">${esc(k.services.menu)}</a>` + C.depts.map(d => `<a href="#${esc(d.id)}">${esc(d.name)}</a>`).join('') +
+    `<a href="#industries">Industries</a><a href="#savings" class="calc-link">Savings calculator</a>`;
+  document.getElementById('main').innerHTML = `
+    <section class="hero"><div class="wrap"><p class="eyebrow">${esc(k.hero.eyebrow)}</p><h1>${esc(k.hero.title)}</h1><p class="lead">${esc(k.hero.sub)}</p>
+      <div class="stats">${k.hero.stats.map(s => `<span class="stat">${esc(s)}</span>`).join('')}</div>
+      <div class="cta-row"><a class="btn accent" href="#production">${esc(k.hero.cta)} ↓</a><a class="btn ghost" href="index.html">Open the 3D tour</a></div></div></section>
+    <section class="pain"><div class="wrap">${k.pain.lines.map(l => `<p>${esc(l)}</p>`).join('')}<p class="small">${esc(k.pain.small)}</p></div></section>
+    <section id="services"><div class="wrap"><h2>${esc(k.services.title)}</h2><p class="lead">${esc(k.services.sub)}</p><div class="svc-grid" style="margin-top:20px">${servicesHTML(C)}</div></div></section>
+    ${C.depts.map(deptSection).join('')}
+    <section id="industries"><div class="wrap"><h2>${esc(k.industries.title)}</h2><p class="lead">${esc(k.industries.sub)}</p>
+      <div class="chips" id="chips"></div><ul class="ind-list" id="indList"></ul></div></section>
+    <section id="savings"><div class="wrap two"><div><h2>${esc(k.calculator.title)}</h2><p class="lead">${esc(k.calculator.intro)}</p></div><div class="calc" id="calc"></div></div></section>
+    <section id="assessment"><div class="wrap two"><div><p class="eyebrow">${esc(k.assessment.eyebrow)}</p><h2>${esc(k.assessment.title)}</h2></div>
+      <div><ol class="steps">${k.assessment.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol><div class="cta-row"><button class="btn live" type="button" data-live="health">▶ ${esc(k.assessment.live)}</button><a class="btn accent" href="${L('healthCheck')}" target="_blank" rel="noopener">${esc(k.assessment.cta)}</a></div></div></div></section>
+    <section id="consultation"><div class="wrap two"><div><p class="eyebrow">${esc(k.consultation.eyebrow)}</p><h2>${esc(k.consultation.title)}</h2></div>
+      <div><p class="lead">${esc(k.consultation.body)}</p><div class="pchips">${k.consultation.steps.map((s, i) => `<span>${i + 1}. ${esc(s)}</span>`).join('')}</div>
+        <div class="why">${k.why.map(w => `<div><b>${esc(w.title)}</b><span>${esc(w.text)}</span></div>`).join('')}</div><div class="cta-row"><a class="btn accent" href="${L('visit')}" target="_blank" rel="noopener">${esc(k.consultation.cta)}</a><a class="btn ghost" href="${L('whatsapp')}" target="_blank" rel="noopener">${esc(k.consultation.cta2)}</a></div></div></div></section>
+    <section id="solar"><div class="wrap two"><div><p class="eyebrow">${esc(k.solar.eyebrow)}</p><h2>${esc(k.solar.title)}</h2></div>
+      <div><p class="lead">${esc(k.solar.body)}</p><div class="cta-row"><button class="btn live" type="button" data-live="solar">▶ ${esc(k.solar.live)}</button><button class="btn live" type="button" data-live="solar" data-tab="energy">▶ ${esc(k.solar.live2)}</button></div></div></div></section>
+    <section id="deliverables"><div class="wrap"><h2>What you receive</h2><p class="lead">Included items are set per quotation.</p><ul class="deliv">${k.deliverables.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></section>
+    <section class="closing"><div class="wrap"><h2>${esc(k.closing.title)}</h2><p class="lead">${esc(k.closing.sub)}</p><p class="lead" style="font-size:15px;margin-top:10px">${esc(k.closing.down)}</p>
+      <div class="cta-row"><a class="btn accent" href="${L('whatsapp')}" target="_blank" rel="noopener">WhatsApp · ${esc(C.contact.phone)}</a><a class="btn ghost" href="mailto:${esc(C.contact.email)}">${esc(C.contact.email)}</a></div>
+      <p class="lead" style="margin-top:16px;font-size:15px"><a href="${L('plc')}" target="_blank" rel="noopener">${esc(k.closing.oem)} →</a></p></div></section>`;
+  document.getElementById('foot').innerHTML = `AAS Engineering · ${esc(C.contact.reg)} · Onsite across ${esc(C.contact.area)} · ${esc(C.contact.hours)} · ${esc(C.contact.phone)} · ${esc(C.contact.email)} · Electricity figures: <a href="${L('tariffSource')}" target="_blank" rel="noopener">Suruhanjaya Tenaga tariff schedule</a>`;
+
+  const calc = bindCalculator(C, document.getElementById('calc'), 'calc2d');
+  const live = createLiveView(C, { onCalc: () => { document.getElementById('savings').scrollIntoView({ behavior: 'smooth' }); calc.focus(); } });
+  document.addEventListener('click', e => { const lv = e.target.closest('[data-live]'); if (lv && !lv.closest('#live')) live.open(lv.dataset.live, lv.dataset.tab || undefined); });
+  window.__live = live;
+  document.getElementById('main').addEventListener('click', e => {
+    if (e.target.closest('[data-open-calc]')) { document.getElementById('savings').scrollIntoView({ behavior: 'smooth' }); calc.focus(); }
+  });
+  renderIndustryFilter(C, document.getElementById('chips'), document.getElementById('indList'), id => {
+    const el = document.getElementById('card-' + id); if (!el) return;
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+  });
+  window.__ready = true;
+}
+</script>
+</body>
+</html>

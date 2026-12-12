@@ -1,0 +1,1241 @@
+{
+ "meta": {
+  "version": "2.0",
+  "updated": "2026-12-07",
+  "note": "All words, cards, services and live screens for the AAS factory tour. Services and cases come from aas-engineering.com. The 3D page and the 2D page both read this file."
+ },
+ "links": {
+  "whatsapp": "https://wa.me/601135743919?text=Hi%20AAS%2C%20I%20saw%20your%20factory%20tour%20and%20would%20like%20to%20ask%20about%20a%20machine.",
+  "healthCheck": "https://aas-engineering.com/machine-health-check",
+  "visit": "https://aas-engineering.com/contact#rfq",
+  "results": "https://aas-engineering.com/results",
+  "plc": "https://aas-engineering.com/plc-programming-services",
+  "plcTroubleshooting": "https://aas-engineering.com/plc-troubleshooting",
+  "services": "https://aas-engineering.com/services",
+  "retrofit": "https://aas-engineering.com/machine-retrofit",
+  "tariffSource": "https://myenergystats.st.gov.my/documents/d/guest/jadual-tarif-tnb-terkini",
+  "repair": "https://aas-engineering.com/repair",
+  "automation": "https://aas-engineering.com/industrial-automation",
+  "preventive": "https://aas-engineering.com/preventive-maintenance",
+  "rfq": "https://aas-engineering.com/contact#rfq",
+  "about": "https://aas-engineering.com/about"
+ },
+ "contact": {
+  "phone": "011-3574 3919",
+  "email": "hanz@aas-engineering.com",
+  "area": "Penang Island, Seberang Perai and Kulim",
+  "hours": "Mon–Fri, 9am–6pm (UTC+8)",
+  "reg": "SSM Reg. IP0587974-M"
+ },
+ "copy": {
+  "brand": "AAS ENGINEERING",
+  "tagline": "The Machine & Efficiency Doctors",
+  "hero": {
+   "eyebrow": "AAS Engineering · Penang, Seberang Perai & Kulim",
+   "title": "The Machine & Efficiency Doctors",
+   "sub": "We diagnose, repair and upgrade the control systems behind your machines — so your factory gets back the capacity it already paid for.",
+   "stats": [
+    "97% of machines recovered",
+    "19 PLC platforms",
+    "Documented handover"
+   ],
+   "cta": "Enter the factory"
+  },
+  "pain": {
+   "lines": [
+    "Your team keeps the line running.",
+    "But some faults sit deeper — in the PLC logic, the drive, the control board.",
+    "Not every technician can go that deep. We go there every day."
+   ],
+   "small": "If it has power, signals or logic in it, we can trace the fault."
+  },
+  "floor": {
+   "title": "Four rooms. One control systems specialist.",
+   "sub": "Every machine in this tour is a job we have done. Pick a room to step inside."
+  },
+  "control": {
+   "pillars": [
+    {
+     "title": "Repair",
+     "text": "Machine stopped? We trace the fault down to the line of logic."
+    },
+    {
+     "title": "Modify",
+     "text": "New product, new sequence, new interlock — without rebuilding the machine."
+    },
+    {
+     "title": "Write",
+     "text": "New control programs for new machines and systems."
+    },
+    {
+     "title": "Migrate",
+     "text": "Old PLC, no spare parts? We move the program to current hardware."
+    }
+   ],
+   "platforms": [
+    "Siemens",
+    "Allen-Bradley",
+    "Schneider Electric",
+    "Mitsubishi Electric",
+    "Omron",
+    "Beckhoff",
+    "B&R",
+    "CODESYS",
+    "ABB",
+    "Bosch Rexroth",
+    "Emerson",
+    "Keyence",
+    "Panasonic",
+    "Delta",
+    "Fuji Electric",
+    "LS Electric",
+    "Yokogawa",
+    "Inovance",
+    "Fatek"
+   ]
+  },
+  "industries": {
+   "title": "Same control systems. Every industry.",
+   "sub": "PLC logic doesn't care what you make. Pick an industry to see the work.",
+   "empty": "Case studies for this industry are coming soon."
+  },
+  "assessment": {
+   "eyebrow": "Assessment",
+   "title": "A health check for your machines.",
+   "steps": [
+    "Send the machine details: brand, model, what it does, problems seen",
+    "We confirm the scope and price",
+    "Site visit to inspect and test the machine",
+    "Report explained on a call: condition, ranked risks, repair / retrofit / replace comparison"
+   ],
+   "cta": "Book a Machine Health Check",
+   "live": "See a sample report"
+  },
+  "consultation": {
+   "eyebrow": "Consultation",
+   "title": "We listen before we quote.",
+   "body": "We walk your factory with you, find where capacity and power are being lost, and agree on the next step. Then you get a defined scope and a written quote.",
+   "cta": "Book a free factory visit",
+   "cta2": "WhatsApp an Engineer",
+   "steps": [
+    "Listen",
+    "Understand",
+    "Engineer",
+    "Deliver",
+    "Improve"
+   ],
+   "services": "Everything we do"
+  },
+  "closing": {
+   "title": "Revive, not replace.",
+   "sub": "Every job ends with drawings, program backups and documentation.",
+   "oem": "Building machines? See our remote PLC engineering for OEMs",
+   "down": "Machine down? WhatsApp a photo of the alarm screen and the nameplate."
+  },
+  "calculator": {
+   "title": "Calculate your savings",
+   "intro": "Estimate what a cut in energy use and peak demand is worth on your TNB bill.",
+   "note": "Uses the energy, capacity and network charges in the Suruhanjaya Tenaga tariff schedule (1 Jul 2025 – 31 Dec 2027). Excludes AFA, retail charge and taxes. Peak period: 2 pm – 10 pm, Monday to Friday."
+  },
+  "services": {
+   "title": "What we do",
+   "sub": "Every service below comes with a live screen. Open one to see the kind of system we build and fix.",
+   "live": "Live view",
+   "details": "Details",
+   "sim": "Simulated data for demonstration. Case figures are real and sourced.",
+   "menu": "Services",
+   "also": "More jobs here"
+  },
+  "why": [
+   {
+    "title": "We listen before we quote",
+    "text": "We clarify what you really need before we price anything."
+   },
+   {
+    "title": "Every discipline covered",
+    "text": "PLC, electrical, electronics, mechanical and system design, tested until one cause is found."
+   },
+   {
+    "title": "Documented handover",
+    "text": "Drawings, program backups and documentation with every job."
+   }
+  ],
+  "deliverables": [
+   "Findings and root-cause report",
+   "Before and after measurements",
+   "Repair vs retrofit vs replace decision",
+   "Updated electrical, wiring and system drawings",
+   "PLC, HMI and software backups (within licensing)",
+   "Parts and configuration records",
+   "Test and commissioning records",
+   "Warranty, handover and training where agreed"
+  ],
+  "plcLive": [
+   {
+    "screen": "plc",
+    "label": "Watch the PLC online"
+   },
+   {
+    "screen": "plc",
+    "tab": "fault",
+    "label": "Trace the scrubber fault"
+   },
+   {
+    "screen": "retrofit",
+    "tab": "migrate",
+    "label": "PLC migration"
+   }
+  ],
+  "solar": {
+   "eyebrow": "On the roof",
+   "title": "Your solar is a machine too.",
+   "body": "A rooftop array is strings, inverters and a meter. We bring every inverter into one screen next to what the factory uses, and raise an alarm the moment a string drops.",
+   "live": "Open solar SCADA",
+   "live2": "Today: solar vs factory load"
+  }
+ },
+ "tariffs": [
+  {
+   "id": "mv-general",
+   "name": "Medium Voltage — General",
+   "tou": false,
+   "energySen": 29.83,
+   "capacityRm": 29.43,
+   "networkRm": 59.84
+  },
+  {
+   "id": "mv-tou",
+   "name": "Medium Voltage — Time of Use",
+   "tou": true,
+   "peakSen": 31.32,
+   "offPeakSen": 27.23,
+   "capacityRm": 30.19,
+   "networkRm": 66.87
+  },
+  {
+   "id": "hv-general",
+   "name": "High Voltage — General",
+   "tou": false,
+   "energySen": 43.03,
+   "capacityRm": 16.68,
+   "networkRm": 14.53
+  },
+  {
+   "id": "hv-tou",
+   "name": "High Voltage — Time of Use",
+   "tou": true,
+   "peakSen": 44.52,
+   "offPeakSen": 40.43,
+   "capacityRm": 21.76,
+   "networkRm": 23.06
+  }
+ ],
+ "industries": [
+  "Automotive",
+  "PCB manufacturing",
+  "Semiconductor",
+  "Pharmaceutical",
+  "Medical devices",
+  "Hospitals & labs",
+  "Universities & research"
+ ],
+ "depts": [
+  {
+   "id": "production",
+   "name": "Production",
+   "zone": [
+    -15,
+    10
+   ],
+   "headline": "More output from the machines you already own.",
+   "sub": "Revive, not replace. We bring old, idle and failing machines back to full speed.",
+   "live": [
+    {
+     "screen": "line",
+     "label": "Live line dashboard"
+    },
+    {
+     "screen": "retrofit",
+     "label": "Retrofit, before and after"
+    }
+   ],
+   "liveSpots": [
+    {
+     "screen": "line",
+     "label": "Line dashboard",
+     "pos": [
+      -7,
+      2.7,
+      10
+     ]
+    }
+   ],
+   "room": "Production floor"
+  },
+  {
+   "id": "quality",
+   "name": "Quality",
+   "zone": [
+    15,
+    10
+   ],
+   "headline": "Catch the defect before your customer does.",
+   "sub": "Inspection machines, lab equipment and error-proofing that keep working.",
+   "live": [
+    {
+     "screen": "repair",
+     "label": "Board-level repair, live"
+    },
+    {
+     "screen": "health",
+     "label": "Sample health check"
+    }
+   ],
+   "liveSpots": [
+    {
+     "screen": "repair",
+     "label": "Board repair",
+     "pos": [
+      20.0,
+      1.4,
+      15.2
+     ]
+    }
+   ],
+   "room": "Quality lab"
+  },
+  {
+   "id": "facility",
+   "name": "Facility",
+   "zone": [
+    -15,
+    -10
+   ],
+   "headline": "The systems nobody notices until they stop.",
+   "sub": "Water, air and cooling. Keep them running, and stop paying for power you don't need.",
+   "live": [
+    {
+     "screen": "scada",
+     "tab": "scrubber",
+     "label": "Open the utility SCADA"
+    },
+    {
+     "screen": "energy",
+     "label": "Live energy alerts"
+    }
+   ],
+   "liveSpots": [
+    {
+     "screen": "scada",
+     "tab": "scrubber",
+     "label": "Scrubber SCADA",
+     "pos": [
+      -19.6,
+      1.2,
+      -3.2
+     ]
+    }
+   ],
+   "panelRight": true,
+   "room": "Utility room"
+  },
+  {
+   "id": "control",
+   "name": "Control",
+   "zone": [
+    15,
+    -10
+   ],
+   "headline": "This is our specialty.",
+   "sub": "The PLC is the brain of your machine. We repair it, modify it, write it, and migrate it.",
+   "live": [
+    {
+     "screen": "scada",
+     "label": "Open live SCADA"
+    },
+    {
+     "screen": "plc",
+     "label": "Watch the PLC online"
+    }
+   ],
+   "liveSpots": [
+    {
+     "screen": "scada",
+     "label": "Live SCADA",
+     "pos": [
+      16.4,
+      4.9,
+      -19.3
+     ]
+    },
+    {
+     "screen": "plc",
+     "label": "PLC online",
+     "pos": [
+      9.4,
+      1.3,
+      -17.7
+     ]
+    }
+   ],
+   "room": "Control room"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "hero",
+   "cam": [
+    62,
+    30,
+    82
+   ],
+   "look": [
+    -24,
+    3,
+    6
+   ],
+   "inside": 0
+  },
+  {
+   "id": "pain",
+   "cam": [
+    0,
+    5,
+    40
+   ],
+   "look": [
+    0,
+    4.5,
+    14
+   ],
+   "inside": 0
+  },
+  {
+   "id": "floor",
+   "cam": [
+    -14,
+    58,
+    40
+   ],
+   "look": [
+    -22,
+    0,
+    2
+   ],
+   "inside": 1
+  },
+  {
+   "id": "production",
+   "cam": [
+    -15,
+    7,
+    23.5
+   ],
+   "look": [
+    -15,
+    1.3,
+    9
+   ],
+   "inside": 1,
+   "dept": "production"
+  },
+  {
+   "id": "quality",
+   "cam": [
+    14.5,
+    6.4,
+    22.5
+   ],
+   "look": [
+    16.8,
+    1.2,
+    10.5
+   ],
+   "inside": 1,
+   "dept": "quality"
+  },
+  {
+   "id": "facility",
+   "cam": [
+    -15.5,
+    8.2,
+    6.5
+   ],
+   "look": [
+    -16,
+    1.1,
+    -10
+   ],
+   "inside": 1,
+   "dept": "facility"
+  },
+  {
+   "id": "control",
+   "cam": [
+    15,
+    5.6,
+    -4.5
+   ],
+   "look": [
+    15.5,
+    1.3,
+    -18
+   ],
+   "inside": 1,
+   "dept": "control"
+  },
+  {
+   "id": "plc",
+   "cam": [
+    9.6,
+    1.35,
+    -15.2
+   ],
+   "look": [
+    9.4,
+    1.15,
+    -18.3
+   ],
+   "inside": 1,
+   "dept": "control"
+  },
+  {
+   "id": "industries",
+   "cam": [
+    0,
+    78,
+    70
+   ],
+   "look": [
+    0,
+    0,
+    0
+   ],
+   "inside": 1
+  },
+  {
+   "id": "assessment",
+   "cam": [
+    -15,
+    5,
+    17
+   ],
+   "look": [
+    -15,
+    1.8,
+    10
+   ],
+   "inside": 1
+  },
+  {
+   "id": "consultation",
+   "cam": [
+    22.4,
+    5.6,
+    -0.2
+   ],
+   "look": [
+    27.0,
+    0.8,
+    -6.6
+   ],
+   "inside": 1
+  },
+  {
+   "id": "solar",
+   "cam": [
+    40,
+    30,
+    34
+   ],
+   "look": [
+    0,
+    12.6,
+    -1
+   ],
+   "inside": 0,
+   "pickOutside": true,
+   "liveSpots": [
+    {
+     "screen": "solar",
+     "label": "Solar SCADA",
+     "pos": [
+      17.6,
+      15.6,
+      -18.1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "closing",
+   "cam": [
+    -70,
+    30,
+    88
+   ],
+   "look": [
+    -22,
+    3,
+    -17
+   ],
+   "inside": 0
+  }
+ ],
+ "cards": [
+  {
+   "id": "mirror-line",
+   "dept": "production",
+   "pos": [
+    -15,
+    3.4,
+    10
+   ],
+   "label": "40-year-old mirror line",
+   "industries": [
+    "Automotive"
+   ],
+   "name": "Automotive mirror line, 40 years old",
+   "benefit": "+71% daily output on a 40-year-old line",
+   "did": [
+    "Rebuilt the electrical system and power stage",
+    "New PLC/HMI, temperature control and production logic"
+   ],
+   "proof": "700 → 1,200 pieces per day",
+   "proofSource": "Client-reported",
+   "link": "results",
+   "linkText": "See the result",
+   "screen": "line"
+  },
+  {
+   "id": "xray",
+   "dept": "quality",
+   "pos": [
+    12,
+    3.2,
+    10
+   ],
+   "label": "X-ray inspection",
+   "industries": [
+    "PCB manufacturing"
+   ],
+   "name": "X-ray inspection machine",
+   "benefit": "Inspection you can trust from day one",
+   "did": [
+    "Dual PLC/HMI programming",
+    "Custom servo switching PCB",
+    "Control handed back cleanly to the original machine"
+   ],
+   "proof": "1,000+ complete dummy test cycles, no errors observed",
+   "proofSource": "Measured by AAS",
+   "link": "results",
+   "linkText": "See the result",
+   "screen": "plc"
+  },
+  {
+   "id": "upw",
+   "dept": "facility",
+   "pos": [
+    -21.5,
+    4.4,
+    -14
+   ],
+   "label": "Ultrapure water system",
+   "industries": [
+    "Pharmaceutical"
+   ],
+   "name": "Ultrapure water system",
+   "benefit": "Ready before the audit",
+   "did": [
+    "Found incorrect analog and digital wiring and failed instruments",
+    "Rebuilt PLC I/O, RO / EDI / UV instrumentation and control",
+    "Rebuilt SCADA, alarms and reports"
+   ],
+   "proof": "Client passed the audit",
+   "proofSource": "Client outcome",
+   "link": "results",
+   "linkText": "See the result",
+   "screen": "scada",
+   "screenTab": "upw"
+  },
+  {
+   "id": "utilities",
+   "dept": "facility",
+   "pos": [
+    -9,
+    3.0,
+    -10.5
+   ],
+   "label": "Compressors & chillers",
+   "industries": [
+    "All industries"
+   ],
+   "name": "Compressors and chillers",
+   "benefit": "Lower kWh and lower peak demand",
+   "did": [
+    "VFDs, leak fixes, staggered starts and load scheduling in the PLC"
+   ],
+   "didDraft": true,
+   "proof": "Every kW of peak demand you cut is worth about RM1,071 a year",
+   "proofSource": "TNB Medium Voltage General: capacity RM29.43/kW + network RM59.84/kW per month",
+   "link": "calc",
+   "linkText": "Calculate your savings",
+   "screen": "energy"
+  },
+  {
+   "id": "scrubber",
+   "dept": "facility",
+   "pos": [
+    -19.6,
+    2.6,
+    -3.4
+   ],
+   "label": "Scrubber control system",
+   "industries": [],
+   "industriesDraft": true,
+   "name": "Dual-group scrubber control system",
+   "benefit": "Automatic rotation working again",
+   "did": [
+    "Power, field I/O, pumps and motors all tested OK",
+    "Traced the fault to one rotation condition in the PLC: written as AND, should have been OR",
+    "Controller kept, one condition rewritten"
+   ],
+   "proof": "Auto and manual rotation restored",
+   "proofSource": "AAS job, aas-engineering.com/results",
+   "link": "plcTroubleshooting",
+   "linkText": "PLC troubleshooting",
+   "screen": "plc",
+   "screenTab": "fault"
+  },
+  {
+   "id": "monitoring",
+   "dept": "control",
+   "pos": [
+    23.5,
+    5.0,
+    -19.2
+   ],
+   "label": "Monitoring system",
+   "industries": [
+    "All industries"
+   ],
+   "name": "Energy monitoring system",
+   "benefit": "You can't manage what you don't measure.",
+   "did": [
+    "The client planned to buy a smart meter to track daily electricity use",
+    "We built real-time monitoring instead, with alerts when a department or machine goes over its limit"
+   ],
+   "proof": "Live alerts instead of after-the-fact reports",
+   "proofSource": "AAS job, aas-engineering.com/results",
+   "link": "services",
+   "linkText": "Engineering services",
+   "screen": "energy"
+  },
+  {
+   "id": "plc-cabinet",
+   "dept": "control",
+   "pos": [
+    9.4,
+    2.45,
+    -18.0
+   ],
+   "label": "PLC control cabinet",
+   "industries": [
+    "All industries"
+   ],
+   "name": "PLC control cabinet",
+   "benefit": "Faults traced down to the line of logic",
+   "did": [
+    "Repair, modify, write and migrate PLC programs across 19 platforms"
+   ],
+   "didDraft": true,
+   "proof": "",
+   "proofSource": "",
+   "proofDraft": true,
+   "link": "plc",
+   "linkText": "PLC engineering",
+   "screen": "plc"
+  },
+  {
+   "id": "uv-tower",
+   "dept": "quality",
+   "pos": [
+    23.2,
+    2.25,
+    9.6
+   ],
+   "label": "Hospital UV disinfection tower",
+   "industries": [
+    "Hospitals & labs"
+   ],
+   "name": "UV disinfection tower (hospital)",
+   "benefit": "Disinfection units kept in service",
+   "did": [
+    "Repair and control work on a hospital UV-C disinfection tower — details to confirm"
+   ],
+   "didDraft": true,
+   "proof": "",
+   "proofSource": "",
+   "proofDraft": true,
+   "link": "services",
+   "linkText": "Engineering services"
+  },
+  {
+   "id": "autoclave",
+   "dept": "quality",
+   "pos": [
+    21.2,
+    2.3,
+    14.5
+   ],
+   "label": "Surgical autoclave",
+   "industries": [
+    "Hospitals & labs"
+   ],
+   "name": "Surgical autoclave (hospital)",
+   "benefit": "Fixed with a regulator and capacitors, not a new pump",
+   "did": [
+    "Found low voltage on the control board and a failing pump motor capacitor",
+    "Replaced the regulator and capacitors",
+    "Added cycle logging and a pressure timeout"
+   ],
+   "proof": "Full cycles tested",
+   "proofSource": "AAS job, aas-engineering.com/results",
+   "link": "repair",
+   "linkText": "Lab & medical equipment repair",
+   "screen": "repair"
+  },
+  {
+   "id": "pathology-fridge",
+   "dept": "quality",
+   "pos": null,
+   "label": "Pathology refrigeration unit",
+   "industries": [
+    "Hospitals & labs"
+   ],
+   "name": "Pathology refrigeration unit (hospital lab)",
+   "benefit": "Back in service without a full replacement",
+   "did": [
+    "The HMI was damaged and the manufacturer quoted an expensive replacement",
+    "Installed a new PLC/HMI with RS485, temperature and defrost control",
+    "Added user access, trends and data export"
+   ],
+   "proof": "Returned to service without full replacement",
+   "proofSource": "AAS job, aas-engineering.com/results",
+   "link": "plcTroubleshooting",
+   "linkText": "Control system recovery",
+   "screen": "retrofit"
+  },
+  {
+   "id": "tensile",
+   "dept": "quality",
+   "pos": null,
+   "label": "Tensile testing machine",
+   "industries": [
+    "Universities & research"
+   ],
+   "name": "Tensile testing machine (university lab)",
+   "benefit": "Testing restored without replacing the machine",
+   "did": [
+    "The original controller failed and the manufacturer would not sell it separately",
+    "New controller, servo interface PCB, load cell and extensometer integration",
+    "New test software"
+   ],
+   "proof": "Testing restored without replacing the machine",
+   "proofSource": "AAS job, aas-engineering.com/results",
+   "link": "retrofit",
+   "linkText": "Machine retrofit",
+   "screen": "retrofit"
+  },
+  {
+   "id": "wind-tunnel",
+   "dept": "production",
+   "pos": null,
+   "label": "Wind tunnel",
+   "industries": [
+    "Universities & research"
+   ],
+   "name": "Wind tunnel (university)",
+   "benefit": "Meets the research team’s test requirements",
+   "did": [
+    "PLC/HMI and multi-sensor data acquisition",
+    "PC software and steam flow visualisation"
+   ],
+   "proof": "Accepted after function testing with the client",
+   "proofSource": "AAS job, aas-engineering.com/results",
+   "link": "automation",
+   "linkText": "Industrial automation",
+   "screen": "line"
+  },
+  {
+   "id": "heat-exchanger",
+   "dept": "facility",
+   "pos": null,
+   "label": "Heat exchanger test rig",
+   "industries": [
+    "Universities & research"
+   ],
+   "name": "Heat exchanger test rig (university lab)",
+   "benefit": "Control and data working again",
+   "did": [
+    "Found a faulty temperature transmitter and an ageing DAQ",
+    "Replaced the DAQ and rebuilt the acquisition circuit"
+   ],
+   "proof": "Control and data working",
+   "proofSource": "AAS job, aas-engineering.com/results",
+   "link": "repair",
+   "linkText": "Repair services",
+   "screen": "repair"
+  }
+ ],
+ "services": [
+  {
+   "id": "consultation",
+   "name": "Consultation",
+   "for": "Factories, labs and clinics",
+   "summary": "Assess the problem and the options before you spend on repair or replacement.",
+   "points": [
+    "Site assessment and troubleshooting",
+    "Root-cause investigation",
+    "Process and system study",
+    "Baseline measurement",
+    "Repair, retrofit or replace assessment",
+    "Improvement roadmap"
+   ],
+   "link": "visit",
+   "linkText": "Book a factory visit"
+  },
+  {
+   "id": "plc-programming",
+   "name": "PLC Programming & Control System Design",
+   "for": "OEMs, machine builders and integrators · remote, worldwide",
+   "summary": "Controls architecture, programming and integration, fully documented. Your local team installs and commissions.",
+   "points": [
+    "Architecture and sequences",
+    "Programming and retrofit",
+    "Alarms and diagnostics",
+    "Integration and handover",
+    "Remote diagnosis, modification, new machines, migration, support retainer"
+   ],
+   "cases": [
+    "xray"
+   ],
+   "screen": "plc",
+   "link": "plc",
+   "linkText": "PLC programming services"
+  },
+  {
+   "id": "plc-troubleshooting",
+   "name": "PLC Troubleshooting & Control System Recovery",
+   "for": "Factories in Penang, Seberang Perai and Kulim · on site",
+   "summary": "We find whether the fault is in the program, the I/O, the wiring or the hardware, and restore control, even with no backup.",
+   "points": [
+    "CPU stop and fault modes, I/O, sequence and communication faults",
+    "Program recovery from the running controller",
+    "Logic correction, explained to your team",
+    "HMI and SCADA recovery",
+    "Obsolete controller migration",
+    "Program backup handed over"
+   ],
+   "cases": [
+    "scrubber",
+    "pathology-fridge",
+    "upw"
+   ],
+   "screen": "plc",
+   "tab": "fault",
+   "link": "plcTroubleshooting",
+   "linkText": "PLC troubleshooting"
+  },
+  {
+   "id": "scada",
+   "name": "SCADA, Alarms & Reports",
+   "for": "Production, facility and quality teams, and auditors",
+   "summary": "See the whole process on one screen, get alarms that match what the machine is doing, and reports your auditors accept.",
+   "points": [
+    "Process overview and equipment faceplates",
+    "Alarms with priorities and acknowledgement",
+    "Trends and data logging",
+    "Reports for teams and auditors",
+    "Rebuilt on existing equipment"
+   ],
+   "cases": [
+    "upw"
+   ],
+   "screen": "scada",
+   "link": "automation",
+   "linkText": "Industrial automation"
+  },
+  {
+   "id": "retrofit",
+   "name": "Machine Retrofit & PLC Migration",
+   "for": "Machines with discontinued controllers, drives or boards",
+   "summary": "Keep the frame, mechanics and tooling. Replace the obsolete controller, drive or board, and leave the machine better than before.",
+   "points": [
+    "Obsolete controller replacement",
+    "Drive and power stage upgrades",
+    "Custom boards and interfaces",
+    "Idle machines brought back to work",
+    "Machines modified for the current process",
+    "Data logging, alarms and monitoring added"
+   ],
+   "cases": [
+    "mirror-line",
+    "tensile"
+   ],
+   "screen": "retrofit",
+   "link": "retrofit",
+   "linkText": "Machine retrofit"
+  },
+  {
+   "id": "automation",
+   "name": "Industrial Automation & Throughput",
+   "for": "Lines capped by manual steps or ageing machines",
+   "summary": "More output, less waste and fewer manual steps, built around the machines you already have.",
+   "points": [
+    "Custom automation: loading, handling, test steps",
+    "Throughput upgrades on ageing lines",
+    "Data acquisition and test systems",
+    "Baseline first, then verified against it"
+   ],
+   "cases": [
+    "mirror-line",
+    "wind-tunnel"
+   ],
+   "screen": "line",
+   "link": "automation",
+   "linkText": "Industrial automation"
+  },
+  {
+   "id": "energy",
+   "name": "Energy Monitoring & Alerts",
+   "for": "Factories paying for power they cannot see",
+   "summary": "Real-time energy data by department and machine, with alerts the moment one goes over its limit.",
+   "points": [
+    "Live data per department and machine",
+    "Alerts when a limit is exceeded",
+    "Daily and monthly reports",
+    "Peak-period visibility for your TNB tariff"
+   ],
+   "cases": [
+    "monitoring",
+    "utilities"
+   ],
+   "screen": "energy",
+   "link": "automation",
+   "linkText": "Energy monitoring"
+  },
+  {
+   "id": "solar",
+   "name": "Solar PV Monitoring & SCADA",
+   "for": "Factories with rooftop solar",
+   "summary": "See what your rooftop solar produces, inverter by inverter and string by string, next to what the factory uses.",
+   "points": [
+    "Inverter, meter and weather-sensor data in one SCADA",
+    "String-level monitoring and low-string alarms",
+    "Solar production against factory load",
+    "Self-consumption, export and savings at your TNB tariff",
+    "Added to the SCADA or energy monitoring you already have"
+   ],
+   "screen": "solar",
+   "link": "rfq",
+   "linkText": "Ask about solar monitoring"
+  },
+  {
+   "id": "repair",
+   "name": "Machine & Equipment Repair",
+   "for": "Penang Island, Seberang Perai and Kulim · on site",
+   "summary": "We come to your site, trace the fault to its root cause, then repair the machine or recover it with a retrofit.",
+   "points": [
+    "Industrial machine repair",
+    "PLC & HMI repair",
+    "PCB & control board repair, chip level",
+    "Servo drive & inverter repair",
+    "Laboratory & medical equipment repair",
+    "Clinic & mobility equipment repair"
+   ],
+   "cases": [
+    "autoclave",
+    "heat-exchanger"
+   ],
+   "screen": "repair",
+   "link": "repair",
+   "linkText": "Repair services"
+  },
+  {
+   "id": "health-check",
+   "name": "Machine Health Check",
+   "for": "One machine per check · on site",
+   "summary": "A fixed-scope check of one machine: its condition, the risks, and a repair, retrofit or replace comparison so you can decide before spending.",
+   "points": [
+    "Power supply, wiring and protection",
+    "PLC, HMI and program backup status",
+    "Drives, motors and power electronics",
+    "Sensors, interlocks and safety circuits",
+    "Mechanical wear and operating conditions",
+    "Alarm history and recurring faults"
+   ],
+   "screen": "health",
+   "link": "healthCheck",
+   "linkText": "Book a Machine Health Check"
+  },
+  {
+   "id": "preventive",
+   "name": "Preventive Maintenance & Reliability",
+   "for": "Plants with repeat breakdowns",
+   "summary": "The cheapest breakdown is the one that never happens. We find the risks before they stop production.",
+   "points": [
+    "Machine health checks",
+    "Repeat-fault investigation",
+    "Spare parts and obsolescence risk",
+    "Backups and drawings",
+    "Monitoring with real-time alerts",
+    "Maintenance planning"
+   ],
+   "screen": "health",
+   "tab": "risks",
+   "link": "preventive",
+   "linkText": "Preventive maintenance"
+  }
+ ],
+ "screens": [
+  {
+   "id": "scada",
+   "title": "Utility SCADA",
+   "service": "scada",
+   "tabs": [
+    [
+     "overview",
+     "Overview"
+    ],
+    [
+     "scrubber",
+     "Scrubber"
+    ],
+    [
+     "upw",
+     "Ultrapure water"
+    ],
+    [
+     "alarms",
+     "Alarms"
+    ]
+   ]
+  },
+  {
+   "id": "plc",
+   "title": "PLC online",
+   "service": "plc-troubleshooting",
+   "tabs": [
+    [
+     "online",
+     "Online monitor"
+    ],
+    [
+     "fault",
+     "Fault trace: AND vs OR"
+    ]
+   ],
+   "tabServices": {
+    "online": "plc-programming",
+    "fault": "plc-troubleshooting"
+   }
+  },
+  {
+   "id": "retrofit",
+   "title": "Retrofit & migration",
+   "service": "retrofit",
+   "tabs": [
+    [
+     "compare",
+     "Before / after"
+    ],
+    [
+     "migrate",
+     "PLC migration"
+    ]
+   ]
+  },
+  {
+   "id": "line",
+   "title": "Line dashboard",
+   "service": "automation",
+   "tabs": [
+    [
+     "line",
+     "Assembly line"
+    ]
+   ]
+  },
+  {
+   "id": "energy",
+   "title": "Energy monitoring",
+   "service": "energy",
+   "tabs": [
+    [
+     "depts",
+     "By department"
+    ]
+   ]
+  },
+  {
+   "id": "health",
+   "title": "Machine health check",
+   "service": "health-check",
+   "tabs": [
+    [
+     "report",
+     "Sample report"
+    ],
+    [
+     "risks",
+     "Risk ranking"
+    ]
+   ],
+   "tabServices": {
+    "risks": "preventive"
+   }
+  },
+  {
+   "id": "repair",
+   "title": "Board-level repair",
+   "service": "repair",
+   "tabs": [
+    [
+     "board",
+     "Control board"
+    ]
+   ]
+  },
+  {
+   "id": "solar",
+   "title": "Solar SCADA",
+   "service": "solar",
+   "tabs": [
+    [
+     "overview",
+     "Overview"
+    ],
+    [
+     "inverters",
+     "Inverters & strings"
+    ],
+    [
+     "energy",
+     "Today"
+    ]
+   ]
+  }
+ ],
+ "rooms": [
+  {
+   "label": "Meeting room",
+   "go": "consultation",
+   "at": [
+    25.3,
+    3,
+    -5
+   ]
+  }
+ ]
+}

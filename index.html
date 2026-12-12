@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AAS Engineering - Factory Tour</title>
+<meta name="description" content="Walk through a factory with AAS Engineering, the machine and efficiency doctors. Control systems, repair, retrofit and monitoring.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AAS Engineering - Factory Tour">
+<meta property="og:description" content="Walk through a factory with AAS Engineering, the machine and efficiency doctors: control systems, repair, retrofit and monitoring.">
+<meta property="og:image" content="photos/p01_hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1220">
+<link rel="preload" as="image" href="photos/p01_hero.jpg">
+<link rel="stylesheet" href="src/tour.css">
+<style>
+  /* Photo tour page. Shared pieces live in src/tour.css */
+  html,body{background:#0f1720}
+  #gl{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0}
+  #scroller{position:relative;z-index:1;pointer-events:none}
+  #topbar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:16px;
+    padding:14px 22px;background:linear-gradient(180deg,rgba(15,23,32,.55),rgba(15,23,32,0));color:#fff}
+  #brand{font-weight:700;letter-spacing:.08em;font-size:14px;white-space:nowrap}
+  #brand small{display:block;font-weight:500;letter-spacing:.02em;opacity:.8;font-size:11px}
+  #depts{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+  .pill{border:1px solid rgba(255,255,255,.45);background:rgba(15,23,32,.35);color:#fff;border-radius:999px;
+    padding:7px 13px;font-size:13px;backdrop-filter:blur(6px);text-decoration:none}
+  .pill:hover,.pill[aria-current="true"]{background:#fff;color:var(--ink)}
+  .pill.calc{border-color:var(--accent);background:var(--accent);color:var(--accent-ink);font-weight:600}
+  .panel{position:fixed;z-index:10;left:clamp(16px,5vw,64px);bottom:clamp(90px,12vh,140px);max-width:560px;
+    background:var(--glass);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:16px;
+    padding:22px 24px;opacity:0;transform:translateY(14px);transition:opacity .45s,transform .45s;pointer-events:none}
+  .panel.on{opacity:1;transform:none;pointer-events:auto}
+  .panel .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin:0 0 8px}
+  .panel h1{font-size:clamp(30px,4.6vw,56px);line-height:1.02;margin:0 0 12px;letter-spacing:-.02em}
+  .panel h2{font-size:clamp(22px,3vw,34px);line-height:1.1;margin:0 0 10px;letter-spacing:-.01em}
+  .panel p{margin:0 0 10px;color:var(--ink2);font-size:16px;line-height:1.5}
+  .panel.hero{top:50%;bottom:auto;transform:translateY(-44%)}
+  .panel.hero.on{transform:translateY(-50%)}
+  .panel.top{top:84px;bottom:auto}
+  .panel.wide{right:clamp(16px,5vw,64px);max-width:none;display:grid;grid-template-columns:1fr 1.15fr;gap:18px;align-items:start;bottom:64px}
+  .stats{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
+  .stat{font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:#fff}
+  .lines p{opacity:.15;transition:opacity .4s;font-size:clamp(18px,2.2vw,24px);color:var(--ink);font-weight:600;margin:0 0 8px}
+  .lines p.on{opacity:1}
+  .lines .small{font-size:14px;font-weight:500;color:var(--ink2)}
+  .pillars{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  .pillar{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px}
+  .pillar b{display:block;font-size:15px;margin-bottom:4px}
+  .pillar span{font-size:12.5px;color:var(--ink2);line-height:1.35;display:block}
+  .platforms{font-size:12px;color:var(--ink2);line-height:1.6}
+  .steps{margin:8px 0 6px;padding-left:20px;color:var(--ink2)}
+  .ind-list{max-height:220px;overflow:auto}
+  #hotspots{position:fixed;inset:0;z-index:5;pointer-events:none}
+  .hs{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;border:0;background:none;padding:0;display:none}
+  .hs .dot{display:block;width:22px;height:22px;border-radius:50%;background:var(--accent);border:3px solid #fff;animation:pulse 1.8s infinite}
+  .hs .tag{position:absolute;left:28px;top:50%;transform:translateY(-50%);white-space:nowrap;background:var(--ink);color:#fff;font-size:12.5px;font-weight:600;padding:5px 9px;border-radius:7px}
+  .zone{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;display:none;background:var(--ink);color:#fff;border:2px solid #fff;border-radius:10px;padding:8px 14px;font-weight:700;font-size:15px}
+  .zone:hover{background:var(--accent);color:var(--accent-ink)}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(242,165,22,.7)}70%{box-shadow:0 0 0 14px rgba(242,165,22,0)}100%{box-shadow:0 0 0 0 rgba(242,165,22,0)}}
+  #calcModal{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;background:rgba(15,23,32,.45)}
+  #calcModal.on{display:flex}
+  #calcModal .box{background:#fff;border-radius:16px;padding:24px;width:min(480px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto;position:relative}
+  #calcModal h2{margin:0 0 6px;font-size:22px}
+  #progress{position:fixed;z-index:15;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:6px;background:rgba(15,23,32,.55);padding:8px 10px;border-radius:999px;backdrop-filter:blur(6px)}
+  #progress button{width:10px;height:10px;border-radius:50%;border:0;background:rgba(255,255,255,.45);padding:0}
+  #progress button[aria-current="true"]{background:var(--accent);width:26px;border-radius:6px}
+  #wa{position:fixed;z-index:25;right:20px;bottom:20px;background:#25d366;color:#05371b;font-weight:700;text-decoration:none;padding:12px 16px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.2);font-size:14px}
+  #loader{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:#0f1720;color:#fff;transition:opacity .6s}
+  #loader.done{opacity:0;pointer-events:none}
+  #loader .bar{width:200px;height:4px;background:rgba(255,255,255,.2);border-radius:4px;overflow:hidden}
+  #loader .bar i{display:block;height:100%;width:30%;background:var(--accent);animation:load 1.2s infinite ease-in-out}
+  @keyframes load{0%{transform:translateX(-100%)}100%{transform:translateX(340%)}}
+  .panel .live-row{margin-top:12px}
+  .panel .platforms{font-size:12.5px;line-height:1.5;margin-top:6px}
+  .panel[data-scene=consultation]{left:auto;right:clamp(16px,5vw,64px)}
+  .panel.dept{max-width:min(560px,max(340px,44vw))}
+  @media (max-width:1180px) and (min-width:721px){
+    .panel.dept{padding:14px 16px} .panel.dept h2{font-size:22px} .panel.dept p{font-size:14px} .panel.dept .hint{display:none}
+    .panel .live-row .btn{font-size:12.5px;padding:7px 10px;min-height:36px}
+    .panel.wide{grid-template-columns:1fr;padding:16px 18px} .panel.wide .pillars,.panel.wide .platforms{display:none} .panel.wide h2{font-size:24px}
+  }
+  .panel.dept[data-pos=br],.panel.dept[data-pos=tr]{left:auto;right:clamp(16px,5vw,64px)}
+  .panel.dept[data-pos=tl],.panel.dept[data-pos=tr]{top:84px;bottom:auto}
+  .panel.wide[data-pos=t]{top:84px;bottom:auto}
+  .pmin{position:absolute;right:10px;top:10px;border:1px solid var(--line);background:#fff;border-radius:8px;height:30px;padding:0 10px;font-size:12px;font-weight:600;color:var(--ink2)}
+  .pmin:hover{color:var(--ink);border-color:var(--ink)}
+  .pmini{display:none;font-weight:700;font-size:14px}
+  .panel.dept.min,.panel.wide.min{padding:8px 8px 8px 16px;display:flex;align-items:center;gap:12px;right:auto}
+  .panel.min .pmin{position:static;order:2}
+  .panel.min > :not(.pmin):not(.pmini){display:none}
+  .panel.min .pmini{display:block}
+  .panel.min.wide{right:auto}
+  #tip{position:fixed;z-index:12;pointer-events:none;display:none;background:var(--ink);color:#fff;font-size:12.5px;font-weight:600;padding:6px 10px;border-radius:7px;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+  #tip b{color:var(--accent);font-weight:700}
+  .panel.dept h2{font-size:clamp(20px,2.3vw,30px)} .panel.dept p{font-size:15px} .panel.dept{padding:18px 20px}
+  .panel.dept.right{left:auto;right:clamp(16px,5vw,64px)}
+  .panel .hint{font-size:13px;margin:10px 0 0}
+  .also{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px;font-size:12.5px;color:var(--ink2)}
+  .also .chip{min-height:32px;padding:5px 10px;font-size:12.5px}
+  .pchips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}.pchips span{font-size:12.5px;font-weight:600;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+  .lspot{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;display:none;border:2px solid var(--accent);background:#0f1720;color:#fff;border-radius:999px;padding:7px 12px 7px 10px;font-weight:700;font-size:13px;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+  .lspot b{color:var(--accent);margin-right:6px}
+  .lspot:hover{background:var(--accent);color:var(--accent-ink)}.lspot:hover b{color:var(--accent-ink)}
+  #svcModal{position:fixed;inset:0;z-index:41;display:none;align-items:center;justify-content:center;background:rgba(15,23,32,.5);padding:12px}
+  #svcModal.on{display:flex}
+  #svcModal .box{background:var(--soft);border-radius:16px;padding:24px;width:min(1180px,100%);max-height:100%;overflow:auto;position:relative}
+  #svcModal h2{margin:0 0 4px;font-size:26px}#svcModal .note{margin:0 0 16px;color:var(--ink2)}
+  #testbadge{position:fixed;z-index:21;left:22px;bottom:22px;font-size:11px;font-weight:700;letter-spacing:.08em;background:#fff4e5;color:var(--warn);padding:5px 9px;border-radius:6px}
+  @media (max-width:720px){
+    #depts .pill:not(.calc):not(.simple):not(.svcp){display:none} #depts .pill.simple{display:none}
+    .panel{left:12px;right:12px;max-width:none;bottom:76px;padding:16px}
+    .panel.hero{top:auto;bottom:76px;transform:translateY(10px)} .panel.hero.on{transform:none}
+    .panel.top{top:auto;bottom:76px} .panel.dept[data-pos],.panel.wide[data-pos]{left:12px;right:12px;top:auto;bottom:76px} .panel[data-scene=consultation]{left:12px;right:12px}
+    .panel.wide{display:block;bottom:76px} .panel.wide .pillar span,.panel.wide .platforms{display:none} .panel.wide .pillars{margin-top:8px}
+    #wa{bottom:72px;right:12px;padding:10px 13px} #testbadge{display:none}
+  }
+
+  /* photo stage */
+  #stage{position:fixed;inset:0;z-index:0;overflow:hidden;background:#0f1720}
+  #stage img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;opacity:0;will-change:transform,opacity;transform-origin:50% 50%;user-select:none;-webkit-user-drag:none}
+  #stage canvas{position:absolute;left:0;top:0;width:100%;height:100%;z-index:3;opacity:0;pointer-events:none}
+  #stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(15,23,32,.35) 0,rgba(15,23,32,0) 18%,rgba(15,23,32,0) 55%,rgba(15,23,32,.45) 100%)}
+  #scan{position:absolute;z-index:4;height:3px;background:#2aa9ff;box-shadow:0 0 12px 3px rgba(42,169,255,.75);border-radius:2px;display:none;pointer-events:none;transform-origin:0 50%}
+  #beacon{position:absolute;z-index:4;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;pointer-events:none;display:none;background:radial-gradient(circle,rgba(255,59,48,.95) 0,rgba(255,59,48,.35) 40%,rgba(255,59,48,0) 70%);mix-blend-mode:screen}
+  #credit{position:fixed;left:14px;bottom:10px;z-index:4;font-size:11px;color:rgba(255,255,255,.65)}
+  @media (max-width:720px){ #credit,#progress{display:none} #wa{bottom:12px;right:12px} .panel,.panel.hero,.panel.top,.panel.dept[data-pos],.panel.wide[data-pos]{bottom:62px} }
+</style>
+</head>
+<body>
+<div id="stage" aria-hidden="true"><canvas id="clip"></canvas><div id="scan"></div><div id="beacon"></div></div>
+<div id="scroller"></div>
+<header id="topbar">
+  <div id="brand">AAS ENGINEERING<small>The Machine &amp; Efficiency Doctors</small></div>
+  <nav id="depts" aria-label="Departments"></nav>
+</header>
+<div id="overlays"></div>
+<div id="hotspots"></div>
+<div id="calcModal" role="dialog" aria-label="Savings calculator"><div class="box">
+  <button class="close" type="button" aria-label="Close">×</button>
+  <h2 id="calcTitle"></h2><p class="note" id="calcIntro" style="font-size:13px;color:var(--ink2);margin:0"></p>
+  <div class="calc" id="calcForm"></div>
+</div></div>
+<div id="svcModal" role="dialog" aria-label="What we do"><div class="box">
+  <button class="close" type="button" aria-label="Close">×</button>
+  <h2 id="svcTitle"></h2><p class="note" id="svcSub"></p><div class="svc-grid" id="svcGrid"></div>
+</div></div>
+<nav id="progress" aria-label="Tour progress"></nav>
+<a id="wa" target="_blank" rel="noopener">WhatsApp an Engineer</a>
+<div id="credit">Illustrative factory · photoreal images generated from our 3D model</div>
+<div id="loader"><div>Loading the factory…</div><div class="bar"><i></i></div></div>
+
+<script type="module">
+import { loadContent, esc, linkOf } from './src/content.js';
+import { createDrawer, renderIndustryFilter, bindCalculator } from './src/ui.js';
+import { createLiveView, servicesHTML, liveButtons } from './src/screens.js';
+import { createShots } from './src/shots.js';
+
+const C = await loadContent();
+const SC = C.scenes, N = SC.length, K = C.copy;
+const $ = (s, r=document) => r.querySelector(s);
+const L = key => esc(linkOf(C, key));
+const PHOTOS = ['p01_hero','p02_entrance','p03_floor','p04_production','p05_quality','p06_facility','p07_control','p08_plc','p09_industries','p10_assessment','p11_consultation','p12_solar','p13_closing'];
+
+/* ---------- photo stage ---------- */
+const stage = $('#stage');
+const imgs = PHOTOS.map((n,i)=>{ const im=new Image(); im.src=`photos/${n}.jpg`; im.alt=''; im.decoding='async'; if (i>1) im.loading='eager'; stage.insertBefore(im, $('#scan')); return im; });
+$('#scroller').style.height = `${N*100}vh`;
+// scroll-scrubbed clips between photos (shots/ packages); without them the photos crossfade as before
+const clipCv = $('#clip'), clipCtx = clipCv.getContext('2d');
+const sizeClip = () => { const r=Math.min(devicePixelRatio||1,1.5); clipCv.width=Math.round(innerWidth*r); clipCv.height=Math.round(innerHeight*r); };
+sizeClip(); addEventListener('resize', sizeClip);
+let shots=null; createShots('shots/').then(s=>{ shots=s; window.__shots=s; });
+let lastY=scrollY, dirn=1;
+function goScene(i){ scrollTo({top: i*innerHeight + 2, behavior:'smooth'}); }
+
+/* ---------- P4: scroll panels, all words from content.json ---------- */
+const panels = {
+  hero: `<div class="panel hero" data-scene="hero"><p class="eyebrow">${esc(K.hero.eyebrow)}</p><h1>${esc(K.hero.title)}</h1><p>${esc(K.hero.sub)}</p>
+    <div class="stats">${K.hero.stats.map(s=>`<span class="stat">${esc(s)}</span>`).join('')}</div>
+    <div class="cta-row"><button class="btn" data-go="1" type="button">${esc(K.hero.cta)} ↓</button><a class="btn ghost" href="2d.html">Simple view</a></div></div>`,
+  pain: `<div class="panel lines" data-scene="pain">${K.pain.lines.map(l=>`<p>${esc(l)}</p>`).join('')}<p class="small">${esc(K.pain.small)}</p></div>`,
+  floor: `<div class="panel top" data-scene="floor"><h2>${esc(K.floor.title)}</h2><p>${esc(K.floor.sub)}</p></div>`,
+  industries: `<div class="panel" data-scene="industries"><h2>${esc(K.industries.title)}</h2><p>${esc(K.industries.sub)}</p><div class="chips" id="indChips"></div><ul class="ind-list" id="indList"></ul></div>`,
+  assessment: `<div class="panel" data-scene="assessment"><p class="eyebrow">${esc(K.assessment.eyebrow)}</p><h2>${esc(K.assessment.title)}</h2>
+    <ol class="steps">${K.assessment.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><div class="cta-row"><button class="btn live" type="button" data-live="health">▶ ${esc(K.assessment.live)}</button><a class="btn accent" href="${L('healthCheck')}" target="_blank" rel="noopener">${esc(K.assessment.cta)}</a></div></div>`,
+  consultation: `<div class="panel" data-scene="consultation"><p class="eyebrow">${esc(K.consultation.eyebrow)}</p><h2>${esc(K.consultation.title)}</h2><p>${esc(K.consultation.body)}</p>
+    <div class="pchips">${K.consultation.steps.map((s,i)=>`<span>${i+1}. ${esc(s)}</span>`).join('')}</div>
+    <div class="cta-row"><button class="btn live" type="button" data-open-services>${esc(K.consultation.services)}</button><a class="btn accent" href="${L('visit')}" target="_blank" rel="noopener">${esc(K.consultation.cta)}</a><a class="btn ghost" href="${L('whatsapp')}" target="_blank" rel="noopener">${esc(K.consultation.cta2)}</a></div></div>`,
+  solar: `<div class="panel" data-scene="solar"><p class="eyebrow">${esc(K.solar.eyebrow)}</p><h2>${esc(K.solar.title)}</h2><p>${esc(K.solar.body)}</p>
+    <div class="cta-row"><button class="btn live" type="button" data-live="solar">▶ ${esc(K.solar.live)}</button><button class="btn live" type="button" data-live="solar" data-tab="energy">▶ ${esc(K.solar.live2)}</button></div></div>`,
+  closing: `<div class="panel hero" data-scene="closing"><h1>${esc(K.closing.title)}</h1><p>${esc(K.closing.sub)}</p>
+    <div class="cta-row"><a class="btn accent" href="${L('whatsapp')}" target="_blank" rel="noopener">WhatsApp · ${esc(C.contact.phone)}</a><a class="btn ghost" href="mailto:${esc(C.contact.email)}">${esc(C.contact.email)}</a></div>
+    <p style="margin-top:14px;font-size:13px">${esc(K.closing.down)}</p><p style="font-size:13px"><a href="${L('plc')}" target="_blank" rel="noopener">${esc(K.closing.oem)} →</a></p></div>`
+};
+for (const d of C.depts){
+  const tools = `<button class="pmin" type="button" data-min aria-expanded="true">Hide ▾</button><span class="pmini">${esc(d.room||d.name)}</span>`;
+  if (d.id==='control') panels.plc = `<div class="panel wide" data-scene="plc" data-pos="b">${tools.replace(esc(d.name),'PLC')}<div><p class="eyebrow">PLC</p><h2>${esc(d.headline)}</h2><p>${esc(d.sub)}</p><p class="platforms">${K.control.platforms.map(esc).join(' · ')}</p><div class="live-row">${liveButtons(K.plcLive)}</div></div>
+       <div class="pillars">${K.control.pillars.map(p=>`<div class="pillar"><b>${esc(p.title)}</b><span>${esc(p.text)}</span></div>`).join('')}</div></div>`;
+  const also = C.cards.filter(c=>c.dept===d.id && !c.pos);
+  panels[d.id] = d.id==='control-wide'
+    ? `<div class="panel wide" data-scene="control"><div><p class="eyebrow">${esc(d.name)}</p><h2>${esc(d.headline)}</h2><p>${esc(d.sub)}</p><p class="platforms">${K.control.platforms.map(esc).join(' · ')}</p></div>
+       <div class="pillars">${K.control.pillars.map(p=>`<div class="pillar"><b>${esc(p.title)}</b><span>${esc(p.text)}</span></div>`).join('')}</div></div>`
+    : `<div class="panel dept" data-scene="${esc(d.id)}" data-pos="${d.panelRight?'br':'bl'}">${tools}<p class="eyebrow">${esc(d.name)}${d.room?` · ${esc(d.room)}`:''}</p><h2>${esc(d.headline)}</h2><p>${esc(d.sub)}</p><div class="live-row">${liveButtons(d.live)}</div>
+       ${also.length?`<div class="also"><span>${esc(K.services.also)}:</span>${also.map(c=>`<button class="chip" type="button" data-card="${esc(c.id)}">${esc(c.label)}</button>`).join('')}</div>`:''}
+       <p class="hint">Tap a glowing point or any machine to see the job.</p></div>`;
+}
+const OV = $('#overlays');
+for (const s of SC) if (panels[s.id]) OV.insertAdjacentHTML('beforeend', panels[s.id]);
+OV.addEventListener('click', e=>{ const b=e.target.closest('[data-go]'); if (b) goScene(+b.dataset.go); const c=e.target.closest('[data-card]'); if (c) drawer.open(c.dataset.card);
+  if (e.target.closest('[data-min]')) { const min=!OV.classList.contains('min-all'); OV.classList.toggle('min-all',min);
+    OV.querySelectorAll('.panel.dept,.panel.wide').forEach(p=>{ p.classList.toggle('min',min); const t=p.querySelector('[data-min]'); t.textContent=min?'Show ▴':'Hide ▾'; t.setAttribute('aria-expanded',String(!min)); }); } });
+
+/* ---------- P7 calculator (modal), P5 drawer, P6 industries, P8 CTAs ---------- */
+const modal = $('#calcModal');
+$('#calcTitle').textContent = K.calculator.title; $('#calcIntro').textContent = K.calculator.intro;
+const calc = bindCalculator(C, $('#calcForm'), 'calc3d');
+const openCalc = () => { modal.classList.add('on'); calc.focus(); };
+const closeCalc = () => modal.classList.remove('on');
+$('.close', modal).addEventListener('click', closeCalc);
+modal.addEventListener('click', e=>{ if (e.target===modal) closeCalc(); });
+const drawer = createDrawer(C, { onCalc: openCalc });
+const live = createLiveView(C, { onCalc: openCalc });
+const svc = $('#svcModal');
+$('#svcTitle').textContent = K.services.title; $('#svcSub').textContent = K.services.sub; $('#svcGrid').innerHTML = servicesHTML(C);
+const openSvc = () => { svc.classList.add('on'); $('.close', svc).focus(); };
+const closeSvc = () => svc.classList.remove('on');
+$('.close', svc).addEventListener('click', closeSvc);
+svc.addEventListener('click', e=>{ if (e.target===svc) closeSvc(); });
+document.addEventListener('click', e=>{
+  const lv=e.target.closest('[data-live]'); if (lv && !lv.closest('#live')) { closeSvc(); drawer.close(); live.open(lv.dataset.live, lv.dataset.tab||undefined); }
+  if (e.target.closest('[data-open-services]')) openSvc();
+});
+window.__live = live;
+renderIndustryFilter(C, $('#indChips'), $('#indList'), id => drawer.open(id));
+$('#wa').href = linkOf(C, 'whatsapp');
+const nav = $('#depts');
+nav.innerHTML = C.depts.map(d=>`<button class="pill" type="button" data-dept="${esc(d.id)}">${esc(d.name)}</button>`).join('')
+  + `<button class="pill svcp" type="button" data-open-services>${esc(K.services.menu)}</button><a class="pill simple" href="2d.html">Simple view</a><button class="pill calc" type="button" data-open-calc>Savings calculator</button>`;
+nav.addEventListener('click', e=>{ const b=e.target.closest('[data-dept]'); if (b) goScene(SC.findIndex(s=>s.id===b.dataset.dept)); if (e.target.closest('[data-open-calc]')) openCalc(); });
+const prog = $('#progress');
+prog.innerHTML = SC.map((s,i)=>`<button type="button" aria-label="Go to ${esc(s.id)}" data-i="${i}"></button>`).join('');
+prog.addEventListener('click', e=>{ const b=e.target.closest('[data-i]'); if (b) goScene(+b.dataset.i); });
+addEventListener('keydown', e=>{ if (e.key==='Escape'){ drawer.close(); closeCalc(); closeSvc(); } });
+
+
+/* ---------- projection: the photos keep the 3D camera framing (45° vertical FOV, 16:9) ---------- */
+const TAN = Math.tan(22.5*Math.PI/180), AR = 16/9;
+const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]], dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]], nrm=a=>{const l=Math.hypot(...a);return a.map(x=>x/l);};
+const basis = SC.map(s=>{ const f=nrm(sub(s.look,s.cam)), r=nrm(cross(f,[0,1,0])), u=cross(r,f); return {p:s.cam,f,r,u}; });
+// photo coords (0..1) for a world point seen from scene i
+function toPhoto(i,P){ const b=basis[i], d=sub(P,b.p), z=dot(d,b.f); if (z<=0.1) return null;
+  return [ .5+.5*dot(d,b.r)/(z*TAN*AR), .5-.5*dot(d,b.u)/(z*TAN) ]; }
+// photo coords -> screen px for object-fit:cover with a zoom about the centre
+function toScreen(q,zoom=1){ const W=innerWidth,H=innerHeight; const s=Math.max(W/(H*AR)*1, 1)*H; const iw=Math.max(W, H*AR), ih=iw/AR;
+  return [ W/2+(q[0]-.5)*iw*zoom, H/2+(q[1]-.5)*ih*zoom ]; }
+const inView=(x,y,m=0)=>x>m&&y>m&&x<innerWidth-m&&y<innerHeight-m;
+
+/* ---------- hotspots, live spots, room labels ---------- */
+const HS = $('#hotspots');
+const spots = C.cards.filter(c=>c.pos).map(c=>{ const b=document.createElement('button'); b.className='hs'; b.type='button'; b.setAttribute('aria-label',`${c.name}: open details`);
+  b.innerHTML=`<span class="dot"></span><span class="tag">${esc(c.label)}</span>`; b.addEventListener('click',()=>drawer.open(c.id)); HS.appendChild(b); return {c,b,v:c.pos}; });
+const lspots = [...C.depts.map(d=>[d,'d']),...C.scenes.map(x=>[x,'s'])].flatMap(([d,kind])=>(d.liveSpots||[]).map(l=>{ const b=document.createElement('button'); b.className='lspot'; b.type='button';
+  b.dataset.live=l.screen; if (l.tab) b.dataset.tab=l.tab; b.innerHTML=`<b>▶</b>${esc(l.label)}`; HS.appendChild(b); return {d:kind==='d'?d.id:null,s:kind==='s'?d.id:null,b,v:l.pos}; }));
+const zones = [...C.depts.map(d=>({label:d.room||d.name, go:d.id, at:[d.zone[0],3,d.zone[1]]})), ...(C.rooms||[])].map(z=>{ const b=document.createElement('button'); b.className='zone'; b.type='button'; b.textContent=z.label;
+  b.addEventListener('click',()=>goScene(SC.findIndex(s=>s.id===z.go))); HS.appendChild(b); return {b,v:z.at}; });
+const iScan = SC.findIndex(s=>s.id==='assessment'), iPain = SC.findIndex(s=>s.id==='pain');
+
+/* ---------- scroll director ---------- */
+const HOLD=.5, ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function readScroll(){ const f=Math.min(N-1,Math.max(0,scrollY/innerHeight)); const i=Math.min(N-1,Math.floor(f)); const u=f-i; return {i,u,t:(i===N-1||u<HOLD)?0:ease((u-HOLD)/(1-HOLD))}; }
+let activeId=null;
+function place(el,q,zoom){ if(!q) return false; const [x,y]=toScreen(q,zoom); if(!inView(x,y,8)) return false; el.style.left=`${x}px`; el.style.top=`${y}px`; return true; }
+function update(time){
+  const {i,u,t}=readScroll(), next=Math.min(N-1,i+1);
+  // current photo drifts in slowly while held, then pushes forward and fades into the next one
+  const hold=Math.min(u,HOLD)/HOLD, zCur=1+.025*hold+.14*t, zNext=1.10-.10*t;
+  if (scrollY!==lastY){ dirn=scrollY>lastY?1:-1; lastY=scrollY; }
+  if (shots) shots.focus(i, dirn);
+  const v=(i===N-1||u<HOLD)?0:(u-HOLD)/(1-HOLD);
+  const useClip = v>0 && shots && shots.has(i) && shots.draw(clipCtx, i, v, 1.025*(1-v)+v);
+  clipCv.style.opacity = useClip ? (v<.94?1:(1-v)/.06) : 0;
+  if (useClip) imgs.forEach((im,j)=>{ const o = (j===i&&v<.5)||(j===next&&v>=.5) ? 1 : 0; im.style.opacity=o; if(o) im.style.transform=`scale(${j===i?1.025:1})`; im.style.zIndex=j===next?2:1; });
+  else imgs.forEach((im,j)=>{ let o=0,z=1; if (j===i){o=1;z=zCur;} else if (j===next && t>0){o=t;z=zNext;} im.style.opacity=o; if(o) im.style.transform=`scale(${z})`; im.style.zIndex=j===next?2:1; });
+  const showId=((useClip?u<HOLD+.02:u<.72)||i===N-1)?SC[i].id:null;  // a playing clip gets the screen to itself
+  if (showId!==activeId){ document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.dataset.scene===showId)); activeId=showId;
+    nav.querySelectorAll('[data-dept]').forEach(b=>b.setAttribute('aria-current',String(b.dataset.dept===SC[i].dept))); }
+  [...prog.children].forEach((b,j)=>b.setAttribute('aria-current',String(j===i)));
+  if (SC[i].id==='pain') document.querySelectorAll('[data-scene="pain"] p').forEach((p,k2)=>p.classList.toggle('on',k2===K.pain.lines.length?u>.45:u>k2*.15));
+  const still = t===0, deptNow = still?SC[i].dept:null;
+  for (const s of spots){ const show = s.c.dept===deptNow && place(s.b,toPhoto(i,s.v),zCur); s.b.style.display=show?'block':'none'; }
+  for (const s of lspots){ const want = s.s ? (SC[i].id===s.s && still) : s.d===deptNow; const show = want && place(s.b,toPhoto(i,s.v),zCur); s.b.style.display=show?'block':'none'; }
+  for (const z of zones){ const show = SC[i].id==='floor' && still && place(z.b,toPhoto(i,z.v),zCur); z.b.style.display=show?'block':'none'; }
+  // assessment: blue scan line sweeping the robot cell (the photo has no light line)
+  const scan=$('#scan'); if (i===iScan && still){ const h=1.4+1.3*(.5+.5*Math.sin(time*2.2)); const a=toPhoto(i,[-17.1,h,11.4]), b=toPhoto(i,[-12.9,h,11.4]);
+    if (a&&b){ const [x0,y0]=toScreen(a,zCur),[x1,y1]=toScreen(b,zCur); scan.style.display='block'; scan.style.left=`${x0}px`; scan.style.top=`${y0}px`; scan.style.width=`${Math.hypot(x1-x0,y1-y0)}px`; scan.style.transform=`rotate(${Math.atan2(y1-y0,x1-x0)}rad)`; } } else scan.style.display='none';
+  // entrance: warning beacon on the line blinks
+  const bc=$('#beacon'); if (i===iPain && still && Math.sin(time*6)>0){ const q=toPhoto(i,[-7,3.4,10]); if (q && place(bc,q,zCur)) bc.style.display='block'; else bc.style.display='none'; } else bc.style.display='none';
+}
+function loop(ms){ update(ms/1000); requestAnimationFrame(loop); }
+const first = imgs[0];
+const ready = () => { $('#loader').classList.add('done'); requestAnimationFrame(loop); window.__ready = true; };
+if (first.complete) ready(); else { first.addEventListener('load', ready, {once:true}); first.addEventListener('error', ready, {once:true}); }
+</script>
+</body>
+</html>
