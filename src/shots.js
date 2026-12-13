@@ -44,7 +44,8 @@ export async function createShots(base = 'shots/') {
       pending.delete(best); busy++;
       const { s, k } = best, im = new Image(); im.decoding = 'async';
       s.img[k] = im;
-      im.onload = () => { busy--; if (s.img[k] === im) { s.T.sheets[k].frames.forEach(f => s.ok[f] = 1); s.any = true; } pump(); };
+      // decode before use, so the first draw from a new sheet does not stall the scroll
+      im.onload = () => { (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => { busy--; if (s.img[k] === im) { s.T.sheets[k].frames.forEach(f => s.ok[f] = 1); s.any = true; } pump(); }); };
       im.onerror = () => { busy--; pump(); };
       im.src = s.dir + s.T.sheets[k].file;
     }
@@ -61,11 +62,14 @@ export async function createShots(base = 'shots/') {
     /** draw progress v (0..1) of the move i -> i+1 on ctx, object-fit: cover, zoom about the centre */
     draw(ctx, i, v, zoom = 1) {
       const s = byNum[i + 1]; if (!s || !s.any) return false;
-      const f = nearest(s, Math.round(v * (s.T.frames - 1))); if (f < 0) return false;
-      const [k, c] = s.where[f], im = s.img[k], { w, h, cols } = s.T;
+      // blend the two frames around the exact position: smooth motion between frames and over gaps still loading
+      const fv = v * (s.T.frames - 1), f0 = nearest(s, Math.floor(fv)); if (f0 < 0) return false;
+      const f1 = nearest(s, Math.min(s.T.frames - 1, Math.floor(fv) + 1)), a = f1 > f0 ? Math.min(1, Math.max(0, (fv - f0) / (f1 - f0))) : 0;
+      const { w, h, cols } = s.T;
       const W = ctx.canvas.width, H = ctx.canvas.height, sc = Math.max(W / w, H / h) * zoom, dw = w * sc, dh = h * sc;
-      const key = `${i}/${f}/${W}x${H}/${zoom.toFixed(4)}`; if (key === last) return true; last = key;
-      ctx.drawImage(im, (c % cols) * w, Math.floor(c / cols) * h, w, h, (W - dw) / 2, (H - dh) / 2, dw, dh);
+      const key = `${i}/${f0}/${f1}/${a.toFixed(2)}/${W}x${H}/${zoom.toFixed(4)}`; if (key === last) return true; last = key;
+      const put = (f, al) => { const [k, c] = s.where[f]; ctx.globalAlpha = al; ctx.drawImage(s.img[k], (c % cols) * w, Math.floor(c / cols) * h, w, h, (W - dw) / 2, (H - dh) / 2, dw, dh); };
+      put(f0, 1); if (a > .02 && f1 !== f0) put(f1, a); ctx.globalAlpha = 1;
       return true;
     },
     stats() { return shots.filter(Boolean).map(s => `${s.clip.slice(0, 3)}:${s.ok.reduce((a, b) => a + b, 0)}/${s.T.frames}`).join(' '); }

@@ -166,14 +166,18 @@ const PHOTOS = ['p01_hero','p02_entrance','p03_floor','p04_production','p05_qual
 /* ---------- photo stage ---------- */
 const stage = $('#stage');
 const imgs = PHOTOS.map((n,i)=>{ const im=new Image(); im.src=`photos/${n}.jpg`; im.alt=''; im.decoding='async'; if (i>1) im.loading='eager'; stage.insertBefore(im, $('#scan')); return im; });
-$('#scroller').style.height = `${N*100}vh`;
+const SH=2;  // each scene = 2 screens of scrolling, so a clip gets a long, gentle scrub
+$('#scroller').style.height = `${(N-1)*SH*100+100}vh`;
 // scroll-scrubbed clips between photos (shots/ packages); without them the photos crossfade as before
 const clipCv = $('#clip'), clipCtx = clipCv.getContext('2d');
 const sizeClip = () => { const r=Math.min(devicePixelRatio||1,1.5); clipCv.width=Math.round(innerWidth*r); clipCv.height=Math.round(innerHeight*r); };
 sizeClip(); addEventListener('resize', sizeClip);
 let shots=null; createShots('shots/').then(s=>{ shots=s; window.__shots=s; });
 let lastY=scrollY, dirn=1;
-function goScene(i){ scrollTo({top: i*innerHeight + 2, behavior:'smooth'}); }
+function goScene(i){ scrollTo({top: i*SH*innerHeight + 2, behavior:'smooth'}); }
+// eased scroll: the picture glides toward the real scroll position instead of jumping one wheel-tick at a time
+let sy=scrollY, lastT=0;
+window.__pos=()=>sy;  // eased scroll position (for tests)
 
 /* ---------- P4: scroll panels, all words from content.json ---------- */
 const panels = {
@@ -269,11 +273,13 @@ const zones = [...C.depts.map(d=>({label:d.room||d.name, go:d.id, at:[d.zone[0],
 const iScan = SC.findIndex(s=>s.id==='assessment'), iPain = SC.findIndex(s=>s.id==='pain');
 
 /* ---------- scroll director ---------- */
-const HOLD=.5, ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-function readScroll(){ const f=Math.min(N-1,Math.max(0,scrollY/innerHeight)); const i=Math.min(N-1,Math.floor(f)); const u=f-i; return {i,u,t:(i===N-1||u<HOLD)?0:ease((u-HOLD)/(1-HOLD))}; }
+const HOLD=.4, ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function readScroll(){ const f=Math.min(N-1,Math.max(0,sy/(SH*innerHeight))); const i=Math.min(N-1,Math.floor(f)); const u=f-i; return {i,u,t:(i===N-1||u<HOLD)?0:ease((u-HOLD)/(1-HOLD))}; }
 let activeId=null;
 function place(el,q,zoom){ if(!q) return false; const [x,y]=toScreen(q,zoom); if(!inView(x,y,8)) return false; el.style.left=`${x}px`; el.style.top=`${y}px`; return true; }
 function update(time){
+  const dt=Math.min(.1,Math.max(0,time-lastT)); lastT=time; const d=scrollY-sy;
+  sy = Math.abs(d)<.5 ? scrollY : sy + d*(1-Math.exp(-dt*7));
   const {i,u,t}=readScroll(), next=Math.min(N-1,i+1);
   // current photo drifts in slowly while held, then pushes forward and fades into the next one
   const hold=Math.min(u,HOLD)/HOLD, zCur=1+.025*hold+.14*t, zNext=1.10-.10*t;
