@@ -36,6 +36,7 @@ export function cardHTML(C, c) {
     ${DIAGRAMS[c.diagram] || ''}
     <h4>Work included</h4><ul>${c.scope.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
     <h4>Result</h4><p class="benefit">${esc(c.result)}</p>
+    ${c.proof ? `<p class="proof">Tested: ${esc(c.proof)}${c.proofSource ? ` <span>(${esc(c.proofSource)})</span>` : ''}</p>` : ''}
     <div class="cta-row">${go}${ask}</div>`;
   const tags = c.industries.map(t => `<span>${esc(t)}</span>`).join('');
   const draft = (c.didDraft || c.proofDraft || c.industriesDraft) ? '<span class="draft">Draft — confirm details</span>' : '';
