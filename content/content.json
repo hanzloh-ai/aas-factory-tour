@@ -1,7 +1,7 @@
 {
  "meta": {
   "version": "2.0",
-  "updated": "2026-12-07",
+  "updated": "2026-12-14",
   "note": "All words, cards, services and live screens for the AAS factory tour. Services and cases come from aas-engineering.com. The 3D page and the 2D page both read this file."
  },
  "links": {
@@ -18,7 +18,8 @@
   "automation": "https://aas-engineering.com/industrial-automation",
   "preventive": "https://aas-engineering.com/preventive-maintenance",
   "rfq": "https://aas-engineering.com/contact#rfq",
-  "about": "https://aas-engineering.com/about"
+  "about": "https://aas-engineering.com/about",
+  "profilePdf": ""
  },
  "contact": {
   "phone": "011-3574 3919",
@@ -33,11 +34,11 @@
   "hero": {
    "eyebrow": "AAS Engineering · Penang, Seberang Perai & Kulim",
    "title": "The Machine & Efficiency Doctors",
-   "sub": "We diagnose, repair and upgrade the control systems behind your machines — so your factory gets back the capacity it already paid for.",
+   "sub": "When a machine or control system isn't doing what it should, we find out why and fix it. When you're building something new, we design it to be safer, easier to run and easier to maintain.",
    "stats": [
     "97% of machines recovered",
-    "19 PLC platforms",
-    "Documented handover"
+    "Design · Fix · Upgrade",
+    "You own everything we build"
    ],
    "cta": "Enter the factory"
   },
@@ -50,7 +51,7 @@
    "small": "If it has power, signals or logic in it, we can trace the fault."
   },
   "floor": {
-   "title": "Four rooms. One control systems specialist.",
+   "title": "Four rooms. One control systems partner.",
    "sub": "Every machine in this tour is a job we have done. Pick a room to step inside."
   },
   "control": {
@@ -139,12 +140,21 @@
   },
   "services": {
    "title": "What we do",
-   "sub": "Every service below comes with a live screen. Open one to see the kind of system we build and fix.",
+   "sub": "When a machine or design isn't doing what it should, we find out why and fix it. Every service below comes with a live screen.",
    "live": "Live view",
    "details": "Details",
    "sim": "Simulated data for demonstration. Case figures are real and sourced.",
    "menu": "Services",
-   "also": "More jobs here"
+   "also": "More jobs here",
+   "groups": {
+    "oem": {
+     "eyebrow": "For machine builders & OEMs",
+     "title": "An extra controls team when projects peak",
+     "body": "When projects peak, we join your team on control system design, development and testing, so you deliver on time without adding headcount. We test in simulation before hardware arrives. Code, HMI and documents are yours.",
+     "cta": "Send us your spec"
+    },
+    "factories": "For factories & equipment owners"
+   }
   },
   "why": [
    {
@@ -192,7 +202,8 @@
    "body": "A rooftop array is strings, inverters and a meter. We bring every inverter into one screen next to what the factory uses, and raise an alarm the moment a string drops.",
    "live": "Open solar SCADA",
    "live2": "Today: solar vs factory load"
-  }
+  },
+  "profileButton": "Download company profile"
  },
  "tariffs": [
   {
@@ -378,7 +389,17 @@
      ]
     }
    ],
-   "room": "Control room"
+   "room": "Control room",
+   "more": [
+    {
+     "card": "how-we-design",
+     "label": "How we design control systems"
+    },
+    {
+     "card": "xray-drill-retrofit",
+     "label": "Case: automation without a new controller"
+    }
+   ]
   }
  ],
  "scenes": [
@@ -886,6 +907,64 @@
    "link": "repair",
    "linkText": "Repair services",
    "screen": "repair"
+  },
+  {
+   "id": "how-we-design",
+   "dept": "control",
+   "type": "design",
+   "label": "How we design control systems",
+   "industries": [],
+   "name": "How we design control systems",
+   "intro": "We don't stop at \"the auto cycle works\". Every system we design is built for:",
+   "points": [
+    {
+     "b": "Safety",
+     "t": "interlocks, abnormal-condition protection and mistake-proofing."
+    },
+    {
+     "b": "Usability",
+     "t": "operators can run it without long training."
+    },
+    {
+     "b": "Maintainability",
+     "t": "technicians can find a fault fast."
+    },
+    {
+     "b": "Recovery",
+     "t": "after a fault, production restarts safely and in order."
+    },
+    {
+     "b": "Room to grow",
+     "t": "new functions can be added without rewriting everything."
+    }
+   ],
+   "link": "rfq",
+   "linkText": "Talk to us about your system"
+  },
+  {
+   "id": "xray-drill-retrofit",
+   "dept": "control",
+   "type": "case",
+   "label": "Case: automation without a new controller",
+   "industries": [],
+   "name": "Case: adding automation to a machine without replacing its controller",
+   "paras": [
+    "An X-ray drilling machine needed automatic unloading and loading. Instead of replacing the original controller, we kept it and added two PLCs around it. We designed a custom DEMUX board so the new PLC could take over the existing servo drive to move each board out after drilling, then hand control back safely. The second PLC runs the pick-up and loader."
+   ],
+   "scope": [
+    "Reverse engineering the original signals",
+    "Control architecture",
+    "Custom interface electronics",
+    "Pulse/direction motion control",
+    "Control-handover interlocks",
+    "Watchdog and timeout protection",
+    "HMI",
+    "Full cycle validation"
+   ],
+   "result": "New automation on the existing machine, with the original system kept running.",
+   "diagram": "xray-drill",
+   "link": "rfq",
+   "linkText": "Discuss a similar retrofit"
   }
  ],
  "services": [

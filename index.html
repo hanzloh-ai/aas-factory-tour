@@ -66,11 +66,22 @@
   #progress{position:fixed;z-index:15;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:6px;background:rgba(15,23,32,.55);padding:8px 10px;border-radius:999px;backdrop-filter:blur(6px)}
   #progress button{width:10px;height:10px;border-radius:50%;border:0;background:rgba(255,255,255,.45);padding:0}
   #progress button[aria-current="true"]{background:var(--accent);width:26px;border-radius:6px}
+  .diagram{width:100%;height:auto;color:#1f2a37;margin:10px 0 2px} .diagram rect{stroke:currentColor;stroke-width:1.5} .diagram .new{fill:#e7f1ff} .diagram .kept{fill:#f3f4f6}
+  .diagram-key{font-size:11.5px;color:var(--ink2);margin:0 0 8px} .diagram-key .k{display:inline-block;width:11px;height:11px;border:1.5px solid #1f2a37;border-radius:3px;vertical-align:-1px;margin:0 4px 0 8px} .diagram-key .k.new{background:#e7f1ff} .diagram-key .k.kept{background:#f3f4f6}
+  .design-list{padding-left:18px} .design-list li{margin:6px 0}
+  .more-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .svc-group{grid-column:1/-1;margin:6px 0 0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+  .svc.oem{grid-column:1/-1;border:2px solid var(--accent)}
+  #profileBtn{position:fixed;z-index:25;right:236px;bottom:20px;background:#fff;color:#0f1720;font-weight:700;text-decoration:none;padding:12px 16px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.2);font-size:14px}
+  @media (max-width:720px){ #profileBtn{right:12px;bottom:62px;padding:9px 12px;font-size:13px} }
   #wa{position:fixed;z-index:25;right:20px;bottom:20px;background:#25d366;color:#05371b;font-weight:700;text-decoration:none;padding:12px 16px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.2);font-size:14px}
-  #loader{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:#0f1720;color:#fff;transition:opacity .6s}
+  /* never a blank first screen: the hero photo and text are in the HTML; this is only a small note inside the tour */
+  #loader{position:fixed;left:50%;bottom:74px;transform:translateX(-50%);z-index:26;display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:999px;background:rgba(15,23,32,.72);color:#fff;font-size:12.5px;pointer-events:none;transition:opacity .6s}
   #loader.done{opacity:0;pointer-events:none}
   #loader .bar{width:200px;height:4px;background:rgba(255,255,255,.2);border-radius:4px;overflow:hidden}
   #loader .bar i{display:block;height:100%;width:30%;background:var(--accent);animation:load 1.2s infinite ease-in-out}
+  #loader{white-space:nowrap} #loader .bar{width:70px}
+  @media (max-width:720px){ #loader{top:64px;bottom:auto} }
   @keyframes load{0%{transform:translateX(-100%)}100%{transform:translateX(340%)}}
   .panel .live-row{margin-top:12px}
   .panel .platforms{font-size:12.5px;line-height:1.5;margin-top:6px}
@@ -127,15 +138,16 @@
   #credit{position:fixed;left:14px;bottom:10px;z-index:4;font-size:11px;color:rgba(255,255,255,.65)}
   @media (max-width:720px){ #credit,#progress{display:none} #wa{bottom:12px;right:12px} .panel,.panel.hero,.panel.top,.panel.dept[data-pos],.panel.wide[data-pos]{bottom:62px} }
 </style>
+<link rel="preload" as="image" href="photos/p01_hero.jpg" fetchpriority="high">
 </head>
 <body>
-<div id="stage" aria-hidden="true"><canvas id="clip"></canvas><div id="scan"></div><div id="beacon"></div></div>
+<div id="stage" aria-hidden="true"><img id="heroImg" src="photos/p01_hero.jpg" alt="" fetchpriority="high" style="opacity:1"><canvas id="clip"></canvas><div id="scan"></div><div id="beacon"></div></div>
 <div id="scroller"></div>
 <header id="topbar">
   <div id="brand">AAS ENGINEERING<small>The Machine &amp; Efficiency Doctors</small></div>
   <nav id="depts" aria-label="Departments"></nav>
 </header>
-<div id="overlays"></div>
+<div id="overlays"><div class="panel hero on" data-scene="hero" data-static><p class="eyebrow">AAS Engineering · Penang, Seberang Perai &amp; Kulim</p><h1>The Machine &amp; Efficiency Doctors</h1><p>When a machine or control system isn&#x27;t doing what it should, we find out why and fix it. When you&#x27;re building something new, we design it to be safer, easier to run and easier to maintain.</p><div class="stats"><span class="stat">97% of machines recovered</span><span class="stat">Design · Fix · Upgrade</span><span class="stat">You own everything we build</span></div><div class="cta-row"><button class="btn" type="button" disabled>Enter the factory ↓</button><a class="btn ghost" href="2d.html">Simple view</a></div></div></div>
 <div id="hotspots"></div>
 <div id="calcModal" role="dialog" aria-label="Savings calculator"><div class="box">
   <button class="close" type="button" aria-label="Close">×</button>
@@ -147,7 +159,8 @@
   <h2 id="svcTitle"></h2><p class="note" id="svcSub"></p><div class="svc-grid" id="svcGrid"></div>
 </div></div>
 <nav id="progress" aria-label="Tour progress"></nav>
-<a id="wa" target="_blank" rel="noopener">WhatsApp an Engineer</a>
+<a id="profileBtn" target="_blank" rel="noopener" hidden>Download company profile</a>
+<a id="wa" target="_blank" rel="noopener" href="https://wa.me/601135743919">WhatsApp an Engineer</a>
 <div id="credit">Illustrative factory · photoreal images generated from our 3D model</div>
 <div id="loader"><div>Loading the factory…</div><div class="bar"><i></i></div></div>
 
@@ -165,7 +178,10 @@ const PHOTOS = ['p01_hero','p02_entrance','p03_floor','p04_production','p05_qual
 
 /* ---------- photo stage ---------- */
 const stage = $('#stage');
-const imgs = PHOTOS.map((n,i)=>{ const im=new Image(); im.src=`photos/${n}.jpg`; im.alt=''; im.decoding='async'; if (i>1) im.loading='eager'; stage.insertBefore(im, $('#scan')); return im; });
+const heroImg = $('#heroImg');
+const imgs = PHOTOS.map((n,i)=>{ if (i===0) return heroImg; const im=new Image(); im.alt=''; im.decoding='async'; stage.insertBefore(im, $('#scan')); return im; });
+const loadRest = () => imgs.forEach((im,i)=>{ if (i) im.src=`photos/${PHOTOS[i]}.jpg`; });
+if (heroImg.complete) loadRest(); else heroImg.addEventListener('load', loadRest, {once:true});
 const SH=2;  // each scene = 2 screens of scrolling, so a clip gets a long, gentle scrub
 $('#scroller').style.height = `${(N-1)*SH*100+100}vh`;
 // scroll-scrubbed clips between photos (shots/ packages); without them the photos crossfade as before
@@ -202,15 +218,16 @@ for (const d of C.depts){
   const tools = `<button class="pmin" type="button" data-min aria-expanded="true">Hide ▾</button><span class="pmini">${esc(d.room||d.name)}</span>`;
   if (d.id==='control') panels.plc = `<div class="panel wide" data-scene="plc" data-pos="b">${tools.replace(esc(d.name),'PLC')}<div><p class="eyebrow">PLC</p><h2>${esc(d.headline)}</h2><p>${esc(d.sub)}</p><p class="platforms">${K.control.platforms.map(esc).join(' · ')}</p><div class="live-row">${liveButtons(K.plcLive)}</div></div>
        <div class="pillars">${K.control.pillars.map(p=>`<div class="pillar"><b>${esc(p.title)}</b><span>${esc(p.text)}</span></div>`).join('')}</div></div>`;
-  const also = C.cards.filter(c=>c.dept===d.id && !c.pos);
+  const also = C.cards.filter(c=>c.dept===d.id && !c.pos && !c.type);  // design/case cards have their own buttons
   panels[d.id] = d.id==='control-wide'
     ? `<div class="panel wide" data-scene="control"><div><p class="eyebrow">${esc(d.name)}</p><h2>${esc(d.headline)}</h2><p>${esc(d.sub)}</p><p class="platforms">${K.control.platforms.map(esc).join(' · ')}</p></div>
        <div class="pillars">${K.control.pillars.map(p=>`<div class="pillar"><b>${esc(p.title)}</b><span>${esc(p.text)}</span></div>`).join('')}</div></div>`
     : `<div class="panel dept" data-scene="${esc(d.id)}" data-pos="${d.panelRight?'br':'bl'}">${tools}<p class="eyebrow">${esc(d.name)}${d.room?` · ${esc(d.room)}`:''}</p><h2>${esc(d.headline)}</h2><p>${esc(d.sub)}</p><div class="live-row">${liveButtons(d.live)}</div>
        ${also.length?`<div class="also"><span>${esc(K.services.also)}:</span>${also.map(c=>`<button class="chip" type="button" data-card="${esc(c.id)}">${esc(c.label)}</button>`).join('')}</div>`:''}
+       ${d.more?`<div class="more-row">${d.more.map(m=>`<button class="btn live" type="button" data-card="${esc(m.card)}">${esc(m.label)}</button>`).join('')}</div>`:''}
        <p class="hint">Tap a glowing point or any machine to see the job.</p></div>`;
 }
-const OV = $('#overlays');
+const OV = $('#overlays'); OV.querySelector('[data-static]')?.remove();
 for (const s of SC) if (panels[s.id]) OV.insertAdjacentHTML('beforeend', panels[s.id]);
 OV.addEventListener('click', e=>{ const b=e.target.closest('[data-go]'); if (b) goScene(+b.dataset.go); const c=e.target.closest('[data-card]'); if (c) drawer.open(c.dataset.card);
   if (e.target.closest('[data-min]')) { const min=!OV.classList.contains('min-all'); OV.classList.toggle('min-all',min);
@@ -227,7 +244,10 @@ modal.addEventListener('click', e=>{ if (e.target===modal) closeCalc(); });
 const drawer = createDrawer(C, { onCalc: openCalc });
 const live = createLiveView(C, { onCalc: openCalc });
 const svc = $('#svcModal');
-$('#svcTitle').textContent = K.services.title; $('#svcSub').textContent = K.services.sub; $('#svcGrid').innerHTML = servicesHTML(C);
+$('#svcTitle').textContent = K.services.title; $('#svcSub').textContent = K.services.sub; const G = K.services.groups;
+$('#svcGrid').innerHTML = `<p class="svc-group">${esc(G.oem.eyebrow)}</p><article class="svc oem"><h3>${esc(G.oem.title)}</h3><p>${esc(G.oem.body)}</p>
+  <div class="cta-row"><a class="btn accent" href="mailto:${esc(C.contact.email)}?subject=${encodeURIComponent('Control system spec for AAS')}">${esc(G.oem.cta)} →</a><a class="btn ghost" href="${L('plc')}" target="_blank" rel="noopener">How we work with OEMs →</a></div></article>
+  <p class="svc-group">${esc(G.factories)}</p>` + servicesHTML(C);
 const openSvc = () => { svc.classList.add('on'); $('.close', svc).focus(); };
 const closeSvc = () => svc.classList.remove('on');
 $('.close', svc).addEventListener('click', closeSvc);
@@ -239,6 +259,7 @@ document.addEventListener('click', e=>{
 window.__live = live;
 renderIndustryFilter(C, $('#indChips'), $('#indList'), id => drawer.open(id));
 $('#wa').href = linkOf(C, 'whatsapp');
+if (C.links.profilePdf){ const b=$('#profileBtn'); b.href=C.links.profilePdf; b.textContent=K.profileButton; b.hidden=false; }  // set links.profilePdf in content.json once the PDF is on the site
 const nav = $('#depts');
 nav.innerHTML = C.depts.map(d=>`<button class="pill" type="button" data-dept="${esc(d.id)}">${esc(d.name)}</button>`).join('')
   + `<button class="pill svcp" type="button" data-open-services>${esc(K.services.menu)}</button><a class="pill simple" href="2d.html">Simple view</a><button class="pill calc" type="button" data-open-calc>Savings calculator</button>`;

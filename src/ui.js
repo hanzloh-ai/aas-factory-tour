@@ -4,7 +4,39 @@ import { esc, linkOf, cardsFor } from './content.js';
 import { calculate, formatRM } from './calc.js';
 
 /** Card body HTML. `calcAttr` marks the button that should open the calculator. */
+// Block diagram for the X-ray drill retrofit case: original controller -> DEMUX -> servo drive <- PLC A; PLC B -> loader; HMI.
+const DIAGRAMS = {
+  'xray-drill': `<svg class="diagram" viewBox="0 0 520 250" role="img" aria-label="Original controller and PLC A both reach the servo drive through the DEMUX board; PLC B runs the pick-up and loader; one HMI for both PLCs">
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+  <g font-family="inherit" font-size="13" text-anchor="middle" fill="currentColor">
+   <rect x="10" y="20" width="140" height="46" rx="8" class="kept"/><text x="80" y="40">Original</text><text x="80" y="56">controller (kept)</text>
+   <rect x="190" y="20" width="140" height="46" rx="8" class="new"/><text x="260" y="40">DEMUX board</text><text x="260" y="56">(custom, by AAS)</text>
+   <rect x="370" y="20" width="140" height="46" rx="8" class="kept"/><text x="440" y="48">Servo drive</text>
+   <rect x="190" y="110" width="140" height="46" rx="8" class="new"/><text x="260" y="138">PLC A · unload</text>
+   <rect x="370" y="110" width="140" height="46" rx="8" class="new"/><text x="440" y="138">PLC B · loader</text>
+   <rect x="370" y="194" width="140" height="46" rx="8" class="kept"/><text x="440" y="222">Pick-up &amp; loader</text>
+   <rect x="10" y="194" width="140" height="46" rx="8" class="new"/><text x="80" y="222">HMI</text>
+  </g>
+  <g stroke="currentColor" stroke-width="2" fill="none">
+   <path d="M150 43H186" marker-end="url(#ar)"/><path d="M330 43H366" marker-end="url(#ar)"/>
+   <path d="M260 110V70" marker-end="url(#ar)"/><path d="M440 156V190" marker-end="url(#ar)"/>
+   <path d="M330 133H366" stroke-dasharray="5 4"/><path d="M80 194V133H186" stroke-dasharray="5 4"/>
+  </g>
+  <text x="348" y="125" font-size="11" text-anchor="middle" fill="currentColor">handover</text>
+ </svg><p class="diagram-key"><span class="k new"></span>added by AAS <span class="k kept"></span>original machine</p>`
+};
+
 export function cardHTML(C, c) {
+  const ask = `<a class="btn ghost" href="${esc(linkOf(C, 'whatsapp'))}" target="_blank" rel="noopener">Ask about this</a>`;
+  const go = c.link ? `<a class="btn" href="${esc(linkOf(C, c.link))}" target="_blank" rel="noopener">${esc(c.linkText)} →</a>` : '';
+  if (c.type === 'design') return `<h3>${esc(c.name)}</h3><p>${esc(c.intro)}</p>
+    <ul class="design-list">${c.points.map(p => `<li><b>${esc(p.b)}</b> – ${esc(p.t)}</li>`).join('')}</ul>
+    <div class="cta-row">${go}${ask}</div>`;
+  if (c.type === 'case') return `<h3>${esc(c.name)}</h3>${c.paras.map(t => `<p>${esc(t)}</p>`).join('')}
+    ${DIAGRAMS[c.diagram] || ''}
+    <h4>Work included</h4><ul>${c.scope.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+    <h4>Result</h4><p class="benefit">${esc(c.result)}</p>
+    <div class="cta-row">${go}${ask}</div>`;
   const tags = c.industries.map(t => `<span>${esc(t)}</span>`).join('');
   const draft = (c.didDraft || c.proofDraft || c.industriesDraft) ? '<span class="draft">Draft — confirm details</span>' : '';
   const main = c.link === 'calc'
