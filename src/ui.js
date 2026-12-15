@@ -1,7 +1,7 @@
 // P5 machine card, P6 industry filter, P7 calculator form, P8 CTAs.
 // No 3D or video code in here: the same pieces serve the 3D page, the 2D page and a future video page.
-import { esc, linkOf, cardsFor } from './content.js';
-import { calculate, formatRM } from './calc.js';
+import { esc, linkOf, cardsFor } from './content.js?v=202612151637';
+import { calculate, formatRM } from './calc.js?v=202612151637';
 
 /** Card body HTML. `calcAttr` marks the button that should open the calculator. */
 // Block diagram for the X-ray drill retrofit case: original controller -> DEMUX -> servo drive <- PLC A; PLC B -> loader; HMI.

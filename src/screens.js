@@ -1,7 +1,7 @@
 // Live screens: simulated SCADA, PLC online, retrofit, line, energy, health check and board repair.
 // DOM + SVG only (no three.js), so the 3D page, the 2D page and a future video page share it.
 // Every value that moves is simulated; case facts come from content.json (sourced from aas-engineering.com).
-import { esc, linkOf } from './content.js';
+import { esc, linkOf } from './content.js?v=202612151637';
 
 const TICK = 200;
 const MYT = { timeZone: 'Asia/Kuala_Lumpur' };
